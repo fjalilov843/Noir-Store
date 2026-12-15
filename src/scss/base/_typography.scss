@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/src/assets/fonts/DM-Sans/DMSans-VariableFont_opsz\,wght.woff2")
+    format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/src/assets/fonts/DM-Sans/DMSans-Italic-VariableFont_opsz\,wght.woff2")
+    format("woff2");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/src/assets/fonts/Manrope/Manrope-VariableFont_wght.woff2")
+    format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: 16px;
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+}

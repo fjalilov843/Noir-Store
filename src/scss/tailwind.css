@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+.noir-container {
+  @apply mx-auto w-[min(1240px,calc(100%-64px))];
+}
+
+@import "tailwindcss";
+
+@theme {
+  /* Backgrounds */
+  --color-bg: #101110;
+  --color-panel: #171917;
+  --color-panel-dark: #0c0d0c;
+  --color-panel-light: #191c18;
+  --color-surface: #151714;
+  --color-surface-hover: #20231f;
+
+  /* Text */
+  --color-white: #f2f2ec;
+  --color-text: #c5c7c0;
+  --color-text-light: #d8dbd2;
+  --color-muted: #8d9189;
+  --color-muted-dark: #73786e;
+  --color-muted-light: #aeb2a8;
+
+  /* Accent */
+  --color-lime: #d5ff3f;
+  --color-lime-hover: #e1ff75;
+  --color-lime-dark: #141610;
+
+  /* Borders */
+  --color-line: #30332e;
+  --color-border: #383c35;
+  --color-border-light: #41463d;
+  --color-border-hover: #5a5e55;
+
+  /* Status */
+  --color-danger: #ff8275;
+  --color-danger-light: #ff9a8e;
+  --color-success: #d5ff3f;
+
+  /* Typography */
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+
+  /* Container */
+  --container-site: 1240px;
+
+  /* Shadows */
+  --shadow-lime: 0 0 12px rgb(213 255 63 / 55%);
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme {
+  /* Typography — Font sizes */
+  --text-micro: 7px;
+  --text-2xs: 8px;
+  --text-xs: 9px;
+  --text-sm: 10px;
+  --text-base: 11px;
+  --text-md: 12px;
+  --text-lg: 13px;
+  --text-xl: 14px;
+  --text-2xl: 17px;
+  --text-3xl: 22px;
+  --text-4xl: 27px;
+  --text-5xl: 32px;
+  --text-6xl: 39px;
+  --text-7xl: 48px;
+  --text-8xl: 60px;
+
+  /* Display */
+  --text-display-sm: 76px;
+  --text-display: 100px;
+  --text-display-lg: 125px;
+  --text-display-xl: 150px;
+
+  /* Font families */
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Manrope", sans;
+
+  /* Letter spacing */
+  --tracking-micro: 0.17em;
+  --tracking-label: 0.13em;
+  --tracking-wide: 0.08em;
+  --tracking-normal: 0;
+  --tracking-tight: -0.05em;
+  --tracking-heading: -0.07em;
+  --tracking-display: -0.09em;
+
+  /* Line heights */
+  --leading-tight: 0.88;
+  --leading-heading: 0.98;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.8;
+  --leading-loose: 1.9;
+}

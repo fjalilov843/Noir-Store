@@ -19,8 +19,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="border-border mt-auto border-t px-6 py-14 sm:px-8 lg:py-16">
-      <div className="noir-container bg-bg">
+    <footer className="border-border bg-panel-dark mt-auto border-t py-14 lg:py-16">
+      <div className="noir-container">
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_auto_auto] md:gap-16 lg:gap-24">
           {/* BRAND */}
           <div>

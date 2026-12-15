@@ -35,7 +35,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-bg border-line border-b">
+    <header className="bg-panel-dark border-line border-b">
       <div className="noir-container flex h-[82px] items-center justify-between">
         {/* LOGO */}
         <NavLink to="/" className="relative inline-block shrink-0">

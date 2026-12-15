@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 .noir-container {
-  @apply mx-auto w-[min(1240px,calc(100%-64px))];
+  @apply mx-auto w-[calc(100%-32px)] sm:w-[calc(100%-48px)] lg:w-[min(1240px,calc(100%-64px))];
 }
 
 @import "tailwindcss";

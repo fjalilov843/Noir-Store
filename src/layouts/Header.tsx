@@ -12,20 +12,20 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-sans text-lg tracking-normal transition-colors duration-300 ease-smooth ${
+    `font-sans text-md tracking-normal transition-colors duration-300 ease-smooth ${
       isActive ? "text-lime" : "text-text hover:text-white"
     }`;
 
   const anchorClass =
-    "font-sans text-lg tracking-normal text-text hover:text-white transition-colors duration-300 ease-smooth";
+    "font-sans text-md tracking-normal text-text hover:text-white transition-colors duration-300 ease-smooth";
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center justify-between border-b border-line py-4 font-sans text-3xl tracking-tight transition-colors duration-300 ease-smooth ${
+    `flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight transition-colors duration-300 ease-smooth ${
       isActive ? "text-lime" : "text-text-light hover:text-white"
     }`;
 
   const mobileAnchorClass =
-    "flex items-center justify-between border-b border-line py-4 font-sans text-3xl tracking-tight text-text-light hover:text-white transition-colors duration-300 ease-smooth";
+    "flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight text-text-light hover:text-white transition-colors duration-300 ease-smooth";
 
   const navItems: NavItem[] = [
     { to: "/", label: "Home" },

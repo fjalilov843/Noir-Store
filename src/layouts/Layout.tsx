@@ -1,13 +1,17 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Footer from "./Footer";
 import Header from "./Header";
+import { useScrollTop } from "../hooks/useScrollTop";
 
 const Layout = () => {
+  useScrollTop();
+
   return (
-    <div>
+    <div className="bg-bg text-text flex min-h-screen flex-col font-sans">
       <Header />
 
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
 

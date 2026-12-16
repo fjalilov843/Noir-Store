@@ -1,7 +1,9 @@
 import { ArrowRight, MoveDownRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useToast } from "../Toast";
 
 const Hero = () => {
+
   const bgGradient = `linear-gradient(
               90deg,
               rgba(10, 12, 10, 0.9) 0%,

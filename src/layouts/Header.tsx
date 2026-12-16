@@ -71,14 +71,15 @@ const Header = () => {
             Sign in
           </NavLink>
 
-          <button
+          <NavLink
+            to="/cart"
             type="button"
-            className="hover:text-lime ease-smooth flex items-center gap-2 text-white transition-colors duration-300"
+            className="hover:text-lime ease-smooth flex cursor-pointer items-center gap-2 text-white transition-colors duration-300"
             aria-label="Open cart"
           >
             <ShoppingBag size={20} strokeWidth={1.6} />
             <span className="text-lime font-sans text-lg leading-none">5</span>
-          </button>
+          </NavLink>
 
           {/* BURGER */}
           <button

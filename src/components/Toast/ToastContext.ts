@@ -1,0 +1,10 @@
+import { createContext } from "react";
+import type { ToastItem, ToastType } from "./type";
+
+export type ToastContextType = {
+  toasts: ToastItem[];
+  addToast: (type: ToastType, message: string) => void;
+  removeToast: (id: string) => void;
+};
+
+export const ToastContext = createContext<ToastContextType | null>(null);

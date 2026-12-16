@@ -1,25 +1,32 @@
 import { createContext, useCallback, useState, type ReactNode } from "react";
 import type { ToastItem, ToastType } from "./type";
+import { ToastContext } from "./ToastContext";
 
-type ContextValue = {
-  toasts: ToastItem[];
-  addToast: (type: ToastType, message: string) => void;
-  removeToast: (id: string) => void;
-};
-
-export const ToastContext = createContext<ContextValue | null>(null);
+const MAX_TOASTS = 4;
 
 const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const createId = () => {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return crypto.randomUUID();
+    }
+    return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  };
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((el) => el.id !== id));
   }, []);
 
   const addToast = useCallback((type: ToastType, message: string) => {
-    const id = crypto.randomUUID();
+    const id = createId();
 
-    setToasts((prev) => [...prev, { id, type, message }]);
+    setToasts((prev) => {
+      const next = [...prev, { id, type, message }];
+      return next.length > MAX_TOASTS
+        ? next.slice(next.length - MAX_TOASTS)
+        : next;
+    });
   }, []);
   return (
     <ToastContext.Provider value={{ toasts, addToast, removeToast }}>

@@ -49,9 +49,23 @@ const Toast = ({ toast, onClose }: ToastProps) => {
     };
   }, [handleClose]);
 
+  const handleMouseEnter = () => {
+    if (timeRef.current) {
+      window.clearTimeout(timeRef.current);
+      timeRef.current = null;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (isLeavingRef.current) return;
+    timeRef.current = window.setTimeout(handleClose, AUTO_DISMISS_MS);
+  };
+
   return (
     <div
       role="status"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       aria-live="polite"
       className={`bg-panel ease-smooth pointer-events-auto flex w-full max-w-[380px] items-start gap-3 border px-4 py-3 transition-all duration-200 sm:max-w-[420px] ${TypeStyles[toast.type]} ${
         isMounted && !isLeaving

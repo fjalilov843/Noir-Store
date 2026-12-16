@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+/* КОНТЕКСТ ПРОЕКТА
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. В начале проекта я присылаю глобальные стили (переменные, токены, шрифты, утилиты, контейнер).
+   — Ты обязан учитывать их во всех компонентах.
+   — Не выдумывай цвета/размеры вне моей системы.
+   — Если видишь, что у контейнера (например, .noir-container) уже есть padding/width — НЕ дублируй его в компоненте.
+2. Я присылаю скриншот того, как должно выглядеть. Ты делаешь 1-в-1 по скрину, с учётом моих токенов.
+3. Я присылаю скелет компонента. Ты его «одеваешь», но НЕ меняешь структуру JSX, теги и мои text-* размеры.
 
-Currently, two official plugins are available:
+ПРАВИЛА РАБОТЫ
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Не меняй структуру JSX и теги без необходимости.
+2. Не меняй мои text-* размеры (text-base, text-xl, text-display-xl, text-8xl и т.д.) — они из моей дизайн-системы.
+3. Не удаляй мои классы, если они корректны.
+4. Добавляй только:
+   - адаптив (mobile-first: базово мобилка, потом sm/md/lg);
+   - отступы, gap, выравнивание;
+   - цвета из моих токенов (bg-_, text-_, border-*);
+   - hover/focus/transition (ease-smooth);
+   - overflow/переносы, если ломается на узком экране.
+5. Если видишь конфликт классов (например, text-display-xl + text-8xl) — не угадывай, а напиши об этом отдельно и предложи вариант с моими же токенами.
+6. Не добавляй новых цветов/размеров вне моей системы без пояснения.
+7. В конце кратко перечисли: что добавил, что оставил без изменений, какие конфликты нашёл.
 
-## React Compiler
+АДАПТИВ И РАЗМЕРЫ
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Для адаптивных размеров (шрифты, отступы, gap, width) используй clamp(), а не только sm/md/lg.
+   Пример: text-[clamp(40px,6vw,64px)] или style={{ fontSize: 'clamp(...)' }}, если токен не покрывает диапазон.
+   — Сначала пробуй обойтись моими токенами и брейкпоинтами.
+   — clamp используй, когда нужен плавный переход между мобилкой и десктопом.
+2. Если я сам говорю, как сделать адаптив (например, «на мобилке колонка, на lg — в ряд») — следуй моим указаниям буквально.
+3. Не ломай сетку: проверяй, что на 320px нет горизонтального скролла и обрезанного текста.
+4. Если используешь clamp для шрифта — не дублируй его с text-* токеном, который конфликтует.
 
-## Expanding the ESLint configuration
+ФОРМАТ ОТВЕТА
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Готовый JSX/TSX.
+2. Краткий список: что добавил / что не тронул / конфликты (если есть).
+3. Если использовал значения вне системы — перечисли их и объясни, почему.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Мой скелет:

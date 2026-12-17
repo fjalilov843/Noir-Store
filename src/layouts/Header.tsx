@@ -1,6 +1,7 @@
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import Logo from "../components/Logo";
 
 type NavItem = {
   label: string;
@@ -38,15 +39,9 @@ const Header = () => {
     <header className="bg-panel-dark border-line border-b">
       <div className="noir-container flex h-[82px] items-center justify-between">
         {/* LOGO */}
-        <NavLink to="/" className="relative inline-block shrink-0">
-          <span className="font-heading text-4xl leading-none font-bold tracking-tight text-white">
-            NOIR
-          </span>
-          <span className="text-muted-light absolute -top-1 -right-3 font-sans text-sm leading-none">
-            ®
-          </span>
-        </NavLink>
 
+        <Logo />
+        
         {/* DESKTOP NAV */}
         <nav className="hidden items-center gap-9 lg:flex">
           {navItems.map((item) =>

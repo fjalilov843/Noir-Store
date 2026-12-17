@@ -1,6 +1,7 @@
 import { MoveUpRight } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { InstagramIcon } from "../assets/icons/InstagramIcon";
+import Logo from "../components/Logo";
 
 const Footer = () => {
   const navLink = [
@@ -24,14 +25,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_auto_auto] md:gap-16 lg:gap-24">
           {/* BRAND */}
           <div>
-            <NavLink to="/" className="relative inline-block shrink-0">
-              <span className="font-heading text-4xl leading-none font-bold tracking-tight text-white">
-                NOIR
-              </span>
-              <span className="text-muted-light absolute -top-1 -right-3 font-sans text-sm leading-none">
-                ®
-              </span>
-            </NavLink>
+            <Logo />
 
             <p className="text-muted mt-4 max-w-[280px] font-sans text-lg leading-relaxed">
               Objects with intention. Made to live with.

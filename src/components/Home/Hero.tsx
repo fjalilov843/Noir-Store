@@ -1,9 +1,9 @@
 import { ArrowRight, MoveDownRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useToast } from "../Toast";
+import Btn from "../Btn";
 
 const Hero = () => {
-
   const bgGradient = `linear-gradient(
               90deg,
               rgba(10, 12, 10, 0.9) 0%,
@@ -29,7 +29,9 @@ const Hero = () => {
         <div className="flex items-start justify-between gap-4 sm:items-center">
           <p className="text-text-light tracking-label flex items-center gap-3 uppercase">
             <span className="bg-lime shadow-lime inline-block h-[7px] w-[7px] shrink-0 rounded-full" />
-            <span className="text-base">CURATED GOODS FOR MODERN LIVING</span>
+            <span className="tracking-micro text-xs">
+              CURATED GOODS FOR MODERN LIVING
+            </span>
           </p>
 
           <p className="text-muted tracking-label hidden uppercase sm:block">
@@ -51,13 +53,13 @@ const Hero = () => {
             </p>
           </div>
 
-          <Link
+          <Btn
+            variant="lime"
             to="/products"
-            className="bg-lime text-lime-dark hover:bg-lime-hover ease-smooth inline-flex w-full cursor-pointer items-center justify-center gap-3 px-6 py-4 text-lg font-semibold shadow-[0_0_24px_rgba(213,255,63,0.18)] transition-all duration-300 hover:gap-4 sm:w-fit sm:shrink-0 sm:justify-start"
+            icon={<ArrowRight size={18} strokeWidth={1.8} />}
           >
             Explore collection
-            <ArrowRight size={18} strokeWidth={1.8} />
-          </Link>
+          </Btn>
         </div>
 
         {/* BOTTOM */}

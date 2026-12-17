@@ -1,5 +1,6 @@
 import { Check, Info, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import type { ToastItem } from "./type";
 
 type ToastProps = {
@@ -14,9 +15,9 @@ const icons = {
 };
 
 const TypeStyles: Record<ToastItem["type"], string> = {
-  success: "border-lime/60 text-lime shadow-lime",
-  error: "border-danger/60 text-danger",
-  info: "border-border-light text-text-light",
+  success: "border-lime/60 text-white shadow-lime [&>svg]:text-lime",
+  error: "border-danger/60 text-white [&>svg]:text-danger",
+  info: "border-border-light text-text-light [&>svg]:text-text-light",
 };
 
 const AUTO_DISMISS_MS = 3500;
@@ -40,12 +41,11 @@ const Toast = ({ toast, onClose }: ToastProps) => {
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => setIsMounted(true));
-
-    timeRef.current = setTimeout(handleClose, AUTO_DISMISS_MS);
+    timeRef.current = window.setTimeout(handleClose, AUTO_DISMISS_MS);
 
     return () => {
       cancelAnimationFrame(raf);
-      if (timeRef.current) clearTimeout(timeRef.current);
+      if (timeRef.current) window.clearTimeout(timeRef.current);
     };
   }, [handleClose]);
 
@@ -63,10 +63,10 @@ const Toast = ({ toast, onClose }: ToastProps) => {
 
   return (
     <div
-      role="status"
+      role={toast.type === "error" ? "alert" : "status"}
+      aria-live={toast.type === "error" ? "assertive" : "polite"}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      aria-live="polite"
       className={`bg-panel ease-smooth pointer-events-auto flex w-full max-w-[380px] items-start gap-3 border px-4 py-3 transition-all duration-200 sm:max-w-[420px] ${TypeStyles[toast.type]} ${
         isMounted && !isLeaving
           ? "translate-x-0 opacity-100"
@@ -75,9 +75,32 @@ const Toast = ({ toast, onClose }: ToastProps) => {
     >
       <Icon className="mt-0.5 shrink-0" size={18} strokeWidth={1.8} />
 
-      <p className="text-md flex-1 leading-normal break-words">
-        {toast.message}
-      </p>
+      <div className="flex flex-1 flex-col">
+        <p className="text-md leading-normal break-words">{toast.message}</p>
+
+        {toast.link && (
+          <div className="mt-2">
+            {toast.link.external ? (
+              <a
+                href={toast.link.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-lime text-md ease-smooth text-white underline underline-offset-2 transition-colors duration-200"
+              >
+                {toast.link.label}
+              </a>
+            ) : (
+              <Link
+                to={toast.link.to}
+                onClick={handleClose}
+                className="hover:text-lime text-md ease-smooth text-white underline underline-offset-2 transition-colors duration-200"
+              >
+                {toast.link.label}
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
 
       <button
         type="button"

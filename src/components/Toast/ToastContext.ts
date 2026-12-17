@@ -3,7 +3,11 @@ import type { ToastItem, ToastType } from "./type";
 
 export type ToastContextType = {
   toasts: ToastItem[];
-  addToast: (type: ToastType, message: string) => void;
+  addToast: (
+    type: ToastType,
+    message: string,
+    link?: ToastItem["link"],
+  ) => void;
   removeToast: (id: string) => void;
 };
 

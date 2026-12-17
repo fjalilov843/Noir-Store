@@ -1,5 +1,6 @@
 import { useContext, useMemo } from "react";
 import { ToastContext } from "./ToastContext";
+import type { ToastItem } from "./type";
 
 export const useToast = () => {
   const ctx = useContext(ToastContext);
@@ -8,9 +9,12 @@ export const useToast = () => {
 
   return useMemo(
     () => ({
-      success: (message: string) => ctx.addToast("success", message),
-      error: (message: string) => ctx.addToast("error", message),
-      info: (message: string) => ctx.addToast("info", message),
+      success: (message: string, link?: ToastItem["link"]) =>
+        ctx.addToast("success", message, link),
+      error: (message: string, link?: ToastItem["link"]) =>
+        ctx.addToast("error", message, link),
+      info: (message: string, link?: ToastItem["link"]) =>
+        ctx.addToast("info", message, link),
     }),
     [ctx.addToast],
   );

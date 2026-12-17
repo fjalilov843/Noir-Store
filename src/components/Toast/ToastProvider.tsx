@@ -18,16 +18,19 @@ const ToastProvider = ({ children }: { children: ReactNode }) => {
     setToasts((prev) => prev.filter((el) => el.id !== id));
   }, []);
 
-  const addToast = useCallback((type: ToastType, message: string) => {
-    const id = createId();
+  const addToast = useCallback(
+    (type: ToastType, message: string, link?: ToastItem["link"]) => {
+      const id = createId();
 
-    setToasts((prev) => {
-      const next = [...prev, { id, type, message }];
-      return next.length > MAX_TOASTS
-        ? next.slice(next.length - MAX_TOASTS)
-        : next;
-    });
-  }, []);
+      setToasts((prev) => {
+        const next = [...prev, { id, type, message, link }];
+        return next.length > MAX_TOASTS
+          ? next.slice(next.length - MAX_TOASTS)
+          : next;
+      });
+    },
+    [],
+  );
   return (
     <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
       {children}

@@ -1,0 +1,70 @@
+import { Search, SlidersHorizontal } from "lucide-react";
+import { useProducts } from "../../hooks/useProducts";
+
+const ProductTool = () => {
+  const { data: products } = useProducts();
+
+  const fieldBase =
+    "text-muted-light border-line ease-smooth text-md transition-colors duration-300 outline-none";
+
+  const inputClass = `${fieldBase} placeholder:text-muted w-full border-b bg-transparent py-2 pl-6 sm:w-[220px]`;
+
+  const selectClass = `${fieldBase} bg-panel hover:border-border-hover cursor-pointer border px-3 py-2`;
+
+  const categorySelect = [
+    { label: "All", value: "all" },
+    { label: "Electronics", value: "electronics" },
+    { label: "Living", value: "living" },
+    { label: "Accessories", value: "accessories" },
+  ];
+
+  const infoSelect = [
+    { label: "Featured", value: "featured" },
+    { label: "Price: low to high", value: "price-asc" },
+    { label: "Price: high to low", value: "price-desc" },
+    { label: "Name: A–Z", value: "name-asc" },
+  ];
+
+  return (
+    <div className="noir-container border-line flex flex-col items-start justify-between gap-4 border-t border-b py-6 sm:flex-row sm:items-center">
+      <p className="text-md text-muted flex items-center gap-2 font-semibold uppercase">
+        <SlidersHorizontal size={16} strokeWidth={1.6} />
+        {products?.length ?? 0} objects
+      </p>
+
+      <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+        <div className="relative flex items-center">
+          <Search
+            size={16}
+            strokeWidth={1.6}
+            className="text-muted absolute left-0"
+          />
+
+          <input
+            type="search"
+            className={inputClass}
+            placeholder="Search the collection"
+          />
+        </div>
+
+        <select id="category" className={selectClass}>
+          {categorySelect.map((el) => (
+            <option key={el.value} value={el.value}>
+              {el.label}
+            </option>
+          ))}
+        </select>
+
+        <select id="sort" className={selectClass}>
+          {infoSelect.map((el) => (
+            <option key={el.value} value={el.value}>
+              {el.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  );
+};
+
+export default ProductTool;

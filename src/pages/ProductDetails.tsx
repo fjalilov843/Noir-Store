@@ -1,9 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 import { useProduct } from "../hooks/useProducts";
 import { ArrowLeft, ArrowRight, Loader, Minus, Plus } from "lucide-react";
-import Eyebrow from "../components/Eyebrow";
-import LabelRadiusLime from "../components/LabelRadiusLime";
-import Btn from "../components/Btn";
+import Eyebrow from "../components/ui/Eyebrow";
+import LabelRadiusLime from "../components/ui/LabelRadiusLime";
+import Btn from "../components/ui/Btn";
 import { useState } from "react";
 
 const ProductDetails = () => {

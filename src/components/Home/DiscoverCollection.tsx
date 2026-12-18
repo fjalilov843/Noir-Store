@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Eyebrow from "../Eyebrow";
+import Eyebrow from "../ui/Eyebrow";
 import { MoveUpRight } from "lucide-react";
 
 const DiscoverCollection = () => {

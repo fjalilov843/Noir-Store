@@ -1,8 +1,8 @@
 import { ArrowRight, MoveDownRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useToast } from "../Toast";
-import Btn from "../Btn";
-import LabelRadiusLime from "../LabelRadiusLime";
+import Btn from "../ui/Btn";
+import LabelRadiusLime from "../ui/LabelRadiusLime";
 
 const Hero = () => {
   const bgGradient = `linear-gradient(

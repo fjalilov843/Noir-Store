@@ -1,7 +1,7 @@
 import { MoveUpRight } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { InstagramIcon } from "../assets/icons/InstagramIcon";
-import Logo from "../components/Logo";
+import Logo from "../components/ui/Logo";
 
 const Footer = () => {
   const navLink = [

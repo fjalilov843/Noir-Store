@@ -1,13 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import Eyebrow from "../Eyebrow";
-import Btn from "../Btn";
+import Eyebrow from "../ui/Eyebrow";
+import Btn from "../ui/Btn";
 
 const FooterHome = () => {
   return (
     <section className="noir-container flex flex-col items-center justify-center py-20 text-center sm:py-28">
       <Eyebrow>A NOTE ON LESS</Eyebrow>
 
-      <h2 className="mt-6 max-w-[900px] text-[clamp(44px,12vw,100px)] leading-[0.95] font-bold tracking-display text-white">
+      <h2 className="tracking-display mt-6 max-w-[900px] text-[clamp(44px,12vw,100px)] leading-[0.95] font-bold text-white">
         Keep what <br />
         <span className="text-lime">matters.</span>
       </h2>

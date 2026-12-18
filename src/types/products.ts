@@ -8,4 +8,6 @@ export type ProductsType = {
   image: string;
   tag?: string;
   category: productCategory;
+  details?: string;
+  shipping?: string;
 };

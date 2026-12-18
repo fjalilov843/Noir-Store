@@ -2,6 +2,7 @@ import { ArrowRight, MoveDownRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useToast } from "../Toast";
 import Btn from "../Btn";
+import LabelRadiusLime from "../LabelRadiusLime";
 
 const Hero = () => {
   const bgGradient = `linear-gradient(
@@ -27,12 +28,9 @@ const Hero = () => {
       <div className="noir-container relative z-10 flex min-h-[70vh] flex-col pt-6 pb-5 sm:min-h-[80vh] sm:pt-10 sm:pb-8">
         {/* TOP */}
         <div className="flex items-start justify-between gap-4 sm:items-center">
-          <p className="text-text-light tracking-label flex items-center gap-3 uppercase">
-            <span className="bg-lime shadow-lime inline-block h-[7px] w-[7px] shrink-0 rounded-full" />
-            <span className="tracking-micro text-xs">
-              CURATED GOODS FOR MODERN LIVING
-            </span>
-          </p>
+          <LabelRadiusLime size="xs" color="text-light">
+            CURATED GOODS FOR MODERN LIVING
+          </LabelRadiusLime>
 
           <p className="text-muted tracking-label hidden uppercase sm:block">
             <span className="text-base">EST. 2024</span>

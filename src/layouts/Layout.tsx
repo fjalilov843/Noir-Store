@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 import Header from "./Header";
 import { useScrollTop } from "../hooks/useScrollTop";
@@ -6,7 +6,6 @@ import { ToastContainer, ToastProvider } from "../components/Toast";
 
 const Layout = () => {
   useScrollTop();
-
   return (
     <ToastProvider>
       <div className="bg-bg text-text flex min-h-screen flex-col font-sans">

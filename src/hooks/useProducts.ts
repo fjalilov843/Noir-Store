@@ -4,6 +4,7 @@ import {
   addProduct,
   deleteProduct,
   editProduct,
+  getProduct,
   getProducts,
 } from "../api/products";
 import type { ProductsType } from "../types/products";
@@ -14,6 +15,15 @@ export const useProducts = () => {
     queryFn: getProducts,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
+  });
+};
+
+export const useProduct = (id: number) => {
+  return useQuery({
+    queryKey: queryKeys.product(id as number),
+    queryFn: () => getProduct(id as number),
+    enabled: Boolean(id),
+    staleTime: 5 * 60 * 1000,
   });
 };
 

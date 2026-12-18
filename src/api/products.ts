@@ -11,6 +11,11 @@ export async function getProducts(): Promise<ProductsType[]> {
   return res.data;
 }
 
+export async function getProduct(id: number): Promise<ProductsType> {
+  const res = await productsApi.get<ProductsType>(`/products/${id}`);
+  return res.data;
+}
+
 export async function addProduct(
   product: Omit<ProductsType, "id">,
 ): Promise<ProductsType> {

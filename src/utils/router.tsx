@@ -26,20 +26,20 @@ export const router = createBrowserRouter([
         element: <ProductDetails />,
       },
       {
-        path: "admin",
-        element: <Admin />,
-      },
-      {
-        path: "cart",
-        element: <Cart />,
-      },
-      {
         path: "login",
         element: <Login />,
       },
       {
         path: "register",
         element: <Register />,
+      },
+      {
+        path: "admin",
+        element: <Admin />,
+      },
+      {
+        path: "cart",
+        element: <Cart />,
       },
     ],
   },

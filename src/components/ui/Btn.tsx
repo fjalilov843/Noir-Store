@@ -10,6 +10,7 @@ type ButtonProps = {
   onClick?: () => void;
   variant?: ButtonVariant;
   className?: string;
+  disabled?: boolean;
 };
 
 const variants: Record<ButtonVariant, string> = {
@@ -26,6 +27,7 @@ const base =
 const Btn = ({
   children,
   icon,
+  disabled,
   to,
   onClick,
   variant = "lime",
@@ -43,7 +45,12 @@ const Btn = ({
   }
 
   return (
-    <button type="button" onClick={onClick} className={classes}>
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      className={classes}
+    >
       {children}
       {icon}
     </button>

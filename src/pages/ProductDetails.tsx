@@ -1,17 +1,24 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useProduct } from "../hooks/useProducts";
-import { ArrowLeft, ArrowRight, Loader, Minus, Plus } from "lucide-react";
+import { useCart } from "../hooks/useCart";
+import { ArrowLeft, ArrowRight, Check, Minus, Plus } from "lucide-react";
 import Eyebrow from "../components/ui/Eyebrow";
 import LabelRadiusLime from "../components/ui/LabelRadiusLime";
 import Btn from "../components/ui/Btn";
-import { useState } from "react";
 import EmptyState from "../components/ui/EmptyState";
 import ErrorState from "../components/ui/ErrorState";
 import LoadingState from "../components/ui/LoadingState";
+import { useToast } from "../hooks/useToast";
 
 const ProductDetails = () => {
   const { id } = useParams();
   const productId = Number(id);
+
+  const { addItem } = useCart();
+  const toast = useToast();
+  const [isSelected, setIsSelected] = useState(false);
+  const [openIds, setOpenIds] = useState<number[]>([]);
 
   const {
     data: product,
@@ -21,14 +28,41 @@ const ProductDetails = () => {
     error,
   } = useProduct(productId);
 
+  useEffect(() => {
+    setOpenIds([]);
+    setIsSelected(false);
+  }, [productId]);
+
+  useEffect(() => {
+    if (!isSelected) return;
+    const t = window.setTimeout(() => setIsSelected(false), 2000);
+    return () => window.clearTimeout(t);
+  }, [isSelected]);
+
+  const handleAddProduct = () => {
+    if (!product) return;
+    addItem(product);
+    setIsSelected(true);
+    toast.success(`Added to bag: ${product.name}`, {
+      to: "/cart",
+      label: "Go to cart",
+    });
+  };
+
   const items = product
     ? [
-        { id: 1, title: "Materials & details", content: product.details },
-        { id: 2, title: "Shipping & returns", content: product.shipping },
+        {
+          id: 1,
+          title: "Materials & details",
+          content: product.details ?? "No details provided.",
+        },
+        {
+          id: 2,
+          title: "Shipping & returns",
+          content: product.shipping ?? "Shipping information not available.",
+        },
       ]
     : [];
-
-  const [openIds, setOpenIds] = useState<number[]>([]);
 
   const toggleItem = (id: number) => {
     setOpenIds((prev) =>
@@ -39,7 +73,7 @@ const ProductDetails = () => {
   };
 
   return (
-    <section className="bg-panel-dark py-16 sm:py-20">
+    <section className="bg-panel-dark py-16 sm:py-20 lg:py-24">
       <div className="noir-container">
         <Link
           to="/products"
@@ -49,13 +83,9 @@ const ProductDetails = () => {
         </Link>
 
         {isPending ? (
-          <LoadingState text="Loading product..." />
+          <LoadingState text="Loading products" />
         ) : isError ? (
-          <ErrorState
-            title="We couldn't load the product. Check your connection and try again."
-            error={error}
-            onRetry={refetch}
-          />
+          <ErrorState error={error} onRetry={refetch} />
         ) : !product ? (
           <EmptyState eyebrow="noting found" title="No objects match" />
         ) : (
@@ -77,7 +107,7 @@ const ProductDetails = () => {
                 </h3>
 
                 <span className="text-lime mt-4 block text-2xl">
-                  ${product.price.toFixed(2)}
+                  ${Number(product.price).toFixed(2)}
                 </span>
 
                 <p className="text-muted mt-4 max-w-[480px] text-xl leading-relaxed">
@@ -90,11 +120,20 @@ const ProductDetails = () => {
               </LabelRadiusLime>
 
               <Btn
-                icon={<ArrowRight size={16} strokeWidth={1.6} />}
-                className="mt-6 w-full"
+                icon={
+                  isSelected ? (
+                    <Check size={16} strokeWidth={1.8} />
+                  ) : (
+                    <ArrowRight size={16} strokeWidth={1.6} />
+                  )
+                }
+                className={`mt-6 w-full ${
+                  isSelected ? "pointer-events-none opacity-70" : ""
+                }`}
                 variant="lime"
+                onClick={handleAddProduct}
               >
-                Add to bag
+                {isSelected ? "Added to bag" : "Add to bag"}
               </Btn>
 
               <div className="mt-10 flex flex-col">

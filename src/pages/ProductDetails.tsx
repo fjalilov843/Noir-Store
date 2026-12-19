@@ -5,12 +5,21 @@ import Eyebrow from "../components/ui/Eyebrow";
 import LabelRadiusLime from "../components/ui/LabelRadiusLime";
 import Btn from "../components/ui/Btn";
 import { useState } from "react";
+import EmptyState from "../components/ui/EmptyState";
+import ErrorState from "../components/ui/ErrorState";
+import LoadingState from "../components/ui/LoadingState";
 
 const ProductDetails = () => {
   const { id } = useParams();
   const productId = Number(id);
 
-  const { data: product, isError, isPending, error } = useProduct(productId);
+  const {
+    data: product,
+    isError,
+    refetch,
+    isPending,
+    error,
+  } = useProduct(productId);
 
   const items = product
     ? [
@@ -39,24 +48,17 @@ const ProductDetails = () => {
           <ArrowLeft size={16} strokeWidth={1.6} /> Back
         </Link>
 
-        {isPending && (
-          <div className="flex min-h-[40vh] items-center justify-center gap-3 py-16">
-            <Loader className="text-lime animate-spin" size={20} />
-            <p className="text-muted text-md tracking-label uppercase">
-              Loading product
-            </p>
-          </div>
-        )}
-
-        {isError && (
-          <div className="py-16">
-            <p className="text-danger text-md">
-              {error instanceof Error ? error.message : "Product not found"}
-            </p>
-          </div>
-        )}
-
-        {product && (
+        {isPending ? (
+          <LoadingState text="Loading product..." />
+        ) : isError ? (
+          <ErrorState
+            title="We couldn't load the product. Check your connection and try again."
+            error={error}
+            onRetry={refetch}
+          />
+        ) : !product ? (
+          <EmptyState eyebrow="noting found" title="No objects match" />
+        ) : (
           <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <img
               src={product.image}

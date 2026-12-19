@@ -6,8 +6,7 @@ import { useCart } from "../hooks/useCart";
 
 type NavItem = {
   label: string;
-  to?: string;
-  href?: string;
+  to: string;
 };
 
 const Header = () => {
@@ -18,9 +17,6 @@ const Header = () => {
     `font-sans text-md tracking-normal transition-colors duration-300 ease-smooth ${
       isActive ? "text-lime" : "text-text hover:text-white"
     }`;
-
-  const anchorClass =
-    "font-sans text-md tracking-normal text-text hover:text-white transition-colors duration-300 ease-smooth";
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight transition-colors duration-300 ease-smooth ${
@@ -100,27 +96,16 @@ const Header = () => {
         }`}
       >
         <nav className="noir-container flex flex-col pb-6">
-          {navItems.map((item) =>
-            item.to ? (
-              <NavLink
-                key={item.label}
-                to={item.to}
-                onClick={() => setIsOpen(false)}
-                className={mobileLinkClass}
-              >
-                {item.label}
-              </NavLink>
-            ) : (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className={mobileAnchorClass}
-              >
-                {item.label}
-              </a>
-            ),
-          )}
+          {navItems.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              onClick={() => setIsOpen(false)}
+              className={mobileLinkClass}
+            >
+              {item.label}
+            </NavLink>
+          ))}
 
           <NavLink
             to="/login"

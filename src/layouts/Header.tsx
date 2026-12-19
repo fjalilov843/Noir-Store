@@ -2,6 +2,7 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import Logo from "../components/ui/Logo";
+import { useCart } from "../hooks/useCart";
 
 type NavItem = {
   label: string;
@@ -11,6 +12,7 @@ type NavItem = {
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { totalCount } = useCart();
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `font-sans text-md tracking-normal transition-colors duration-300 ease-smooth ${
@@ -73,7 +75,9 @@ const Header = () => {
             aria-label="Open cart"
           >
             <ShoppingBag size={20} strokeWidth={1.6} />
-            <span className="text-lime font-sans text-lg leading-none">5</span>
+            <span className="text-lime font-sans text-lg leading-none">
+              {totalCount === 0 ? null : totalCount}
+            </span>
           </NavLink>
 
           {/* BURGER */}

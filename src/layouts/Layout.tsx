@@ -3,23 +3,26 @@ import Footer from "./Footer";
 import Header from "./Header";
 import { useScrollTop } from "../hooks/useScrollTop";
 import { ToastContainer, ToastProvider } from "../components/Toast";
+import { CartProvider } from "../context/CartProvider";
 
 const Layout = () => {
   useScrollTop();
   return (
-    <ToastProvider>
-      <div className="bg-bg text-text flex min-h-screen flex-col font-sans">
-        <Header />
+    <CartProvider>
+      <ToastProvider>
+        <div className="bg-bg text-text flex min-h-screen flex-col font-sans">
+          <Header />
 
-        <main className="flex-1">
-          <Outlet />
-        </main>
+          <main className="flex-1">
+            <Outlet />
+          </main>
 
-        <Footer />
+          <Footer />
 
-        <ToastContainer />
-      </div>
-    </ToastProvider>
+          <ToastContainer />
+        </div>
+      </ToastProvider>
+    </CartProvider>
   );
 };
 

@@ -1,5 +1,5 @@
 import Toast from "./Toast";
-import { useToastState } from "./useToast";
+import { useToastState } from "../../hooks/useToast";
 
 const ToastContainer = () => {
   const { toasts, remove } = useToastState();

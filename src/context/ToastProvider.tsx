@@ -1,5 +1,5 @@
-import { createContext, useCallback, useState, type ReactNode } from "react";
-import type { ToastItem, ToastType } from "./type";
+import { useCallback, useState, type ReactNode } from "react";
+import type { ToastItem, ToastType } from "../types/type";
 import { ToastContext } from "./ToastContext";
 
 const MAX_TOASTS = 4;

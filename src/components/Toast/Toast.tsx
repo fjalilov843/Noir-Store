@@ -1,7 +1,7 @@
 import { Check, Info, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import type { ToastItem } from "./type";
+import type { ToastItem } from "../../types/type";
 
 type ToastProps = {
   toast: ToastItem;

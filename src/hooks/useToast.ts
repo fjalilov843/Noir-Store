@@ -1,6 +1,6 @@
 import { useContext, useMemo } from "react";
-import { ToastContext } from "./ToastContext";
-import type { ToastItem } from "./type";
+import { ToastContext } from "../context/ToastContext";
+import type { ToastItem } from "../types/type";
 
 export const useToast = () => {
   const ctx = useContext(ToastContext);

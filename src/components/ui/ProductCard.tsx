@@ -1,12 +1,20 @@
 import { Link } from "react-router-dom";
 import type { ProductsType } from "../../types/products";
 import { ArrowUpRight } from "lucide-react";
+import { useCart } from "../../hooks/useCart";
+import { useToast } from "../Toast";
 
 type ProductProps = {
   product: ProductsType;
 };
 
 const ProductCard = ({ product }: ProductProps) => {
+  const { addItem } = useCart();
+  const toast = useToast();
+  const handleAdd = () => {
+    addItem(product);
+    toast.success(` Added to cart: ${product.name}`, { label: "Go to cart", to: "/cart" });
+  };
   return (
     <article className="group relative flex flex-col">
       <Link to={`/products/${product.id}`} className="flex flex-col">
@@ -50,6 +58,7 @@ const ProductCard = ({ product }: ProductProps) => {
 
       <button
         type="button"
+        onClick={handleAdd}
         className="text-muted hover:text-lime ease-smooth mt-2 w-fit cursor-pointer bg-transparent text-sm transition-colors duration-300"
       >
         + Add to bag

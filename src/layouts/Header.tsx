@@ -33,7 +33,7 @@ const Header = () => {
   const navItems: NavItem[] = [
     { to: "/", label: "Home" },
     { to: "/products", label: "Shop all" },
-    { href: "/#story", label: "Our approach" },
+    { to: "/about", label: "About" },
     { to: "/admin", label: "Admin" },
   ];
 
@@ -46,17 +46,11 @@ const Header = () => {
 
         {/* DESKTOP NAV */}
         <nav className="hidden items-center gap-9 lg:flex">
-          {navItems.map((item) =>
-            item.to ? (
-              <NavLink key={item.label} to={item.to} className={navLinkClass}>
-                {item.label}
-              </NavLink>
-            ) : (
-              <a key={item.label} href={item.href} className={anchorClass}>
-                {item.label}
-              </a>
-            ),
-          )}
+          {navItems.map((item) => (
+            <NavLink key={item.label} to={item.to} className={navLinkClass}>
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
 
         {/* RIGHT ACTIONS */}

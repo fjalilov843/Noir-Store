@@ -5,6 +5,8 @@ import ProductCard from "../ui/ProductCard";
 import LoadingState from "../ui/LoadingState";
 import ErrorState from "../ui/ErrorState";
 import EmptyState from "../ui/EmptyState";
+import { useEffect } from "react";
+import { useToast } from "../Toast";
 
 const ProductList = () => {
   const { data: products, isError, refetch, isPending, error } = useProducts();

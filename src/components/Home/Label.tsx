@@ -1,7 +1,7 @@
 import Eyebrow from "../ui/Eyebrow";
-import ProductList from "../Products/ListProduct";
+import ProductList from "./ProductList";
 
-const ProductsLabel = () => {
+const Label = () => {
   return (
     <section className="noir-container py-24 sm:py-28">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end md:gap-8">
@@ -23,4 +23,4 @@ const ProductsLabel = () => {
   );
 };
 
-export default ProductsLabel;
+export default Label;

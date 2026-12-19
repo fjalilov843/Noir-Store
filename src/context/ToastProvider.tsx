@@ -1,6 +1,7 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { ToastItem, ToastType } from "../types/type";
 import { ToastContext } from "./ToastContext";
+import { handleAddToast } from "../components/Toast/ToastGlobal";
 
 const MAX_TOASTS = 4;
 
@@ -31,6 +32,10 @@ const ToastProvider = ({ children }: { children: ReactNode }) => {
     },
     [],
   );
+  useEffect(() => {
+    handleAddToast(addToast);
+    return () => handleAddToast(null);
+  }, []);
   return (
     <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
       {children}

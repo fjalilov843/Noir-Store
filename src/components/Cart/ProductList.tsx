@@ -7,10 +7,13 @@ const ProductList = () => {
   const { items, decrease, increase, removeItem, totalPrice, totalCount } =
     useCart();
   return (
-    <div className="mt-6 grid grid-cols-1 items-start gap-10 pt-8 sm:mt-8 sm:gap-12 lg:mt-10 lg:grid-cols-[1fr_380px] lg:gap-16 lg:pt-10">
+    <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-[1fr_380px] lg:gap-16">
       <div className="flex flex-col gap-0">
         {items.map((el) => (
-          <div className="border-line relative flex items-start justify-between gap-4 border-b py-6 sm:gap-6 sm:py-8">
+          <div
+            key={el.product.id}
+            className="border-line relative flex items-start justify-between gap-4 border-b py-6 sm:gap-6 sm:py-8"
+          >
             <div className="flex min-w-0 items-start gap-4 sm:gap-6">
               <img
                 src={el.product.image}

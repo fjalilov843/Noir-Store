@@ -6,6 +6,10 @@ import Logo from "../components/ui/Logo";
 const Footer = () => {
   const navLink = [
     {
+      to: "/",
+      label: "Home",
+    },
+    {
       to: "/products",
       label: "Shop all",
     },
@@ -13,14 +17,10 @@ const Footer = () => {
       to: "/cart",
       label: "Your bag",
     },
-    {
-      to: "/admin",
-      label: "Dashboard",
-    },
   ];
 
   return (
-    <footer className="border-border  bg-panel-dark mt-auto border-t py-14 lg:py-16">
+    <footer className="border-border bg-panel-dark mt-auto border-t py-14 lg:py-16">
       <div className="noir-container">
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_auto_auto] md:gap-16 lg:gap-24">
           {/* BRAND */}

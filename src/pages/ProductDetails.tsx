@@ -11,8 +11,10 @@ import ErrorState from "../components/ui/ErrorState";
 import LoadingState from "../components/ui/LoadingState";
 import { useToast } from "../hooks/useToast";
 import Accordion from "../components/ui/Accordion";
+import { useTranslation } from "react-i18next";
 
 const ProductDetails = () => {
+  const { t } = useTranslation("productDetails");
   const { id } = useParams();
   const productId = Number(id);
 
@@ -34,17 +36,17 @@ const ProductDetails = () => {
 
   useEffect(() => {
     if (!isSelected) return;
-    const t = window.setTimeout(() => setIsSelected(false), 2000);
-    return () => window.clearTimeout(t);
+    const timer = window.setTimeout(() => setIsSelected(false), 2000);
+    return () => window.clearTimeout(timer);
   }, [isSelected]);
 
   const handleAddProduct = () => {
     if (!product) return;
     addItem(product);
     setIsSelected(true);
-    toast.success(`Added to bag: ${product.name}`, {
+    toast.success(t("productDetails.addedToBag", { name: product.name }), {
       to: "/cart",
-      label: "Go to cart",
+      label: t("productDetails.goToCart"),
     });
   };
 
@@ -52,13 +54,13 @@ const ProductDetails = () => {
     ? [
         {
           id: 1,
-          title: "Materials & details",
-          content: product.details ?? "No details provided.",
+          title: t("productDetails.accordion.materialsTitle"),
+          content: product.details ?? t("productDetails.accordion.noDetails"),
         },
         {
           id: 2,
-          title: "Shipping & returns",
-          content: product.shipping ?? "Shipping information not available.",
+          title: t("productDetails.accordion.shippingTitle"),
+          content: product.shipping ?? t("productDetails.accordion.noShipping"),
         },
       ]
     : [];
@@ -70,15 +72,18 @@ const ProductDetails = () => {
           to="/products"
           className="text-muted hover:text-lime ease-smooth text-md flex w-fit cursor-pointer items-center gap-2 transition-colors duration-300"
         >
-          <ArrowLeft size={16} strokeWidth={1.6} /> Back
+          <ArrowLeft size={16} strokeWidth={1.6} /> {t("productDetails.back")}
         </Link>
 
         {isPending ? (
-          <LoadingState text="Loading product" />
+          <LoadingState text={t("productDetails.loading")} />
         ) : isError ? (
           <ErrorState error={error} onRetry={refetch} />
         ) : !product ? (
-          <EmptyState eyebrow="NOTHING FOUND" title="No objects match" />
+          <EmptyState
+            eyebrow={t("productDetails.emptyEyebrow")}
+            title={t("productDetails.emptyTitle")}
+          />
         ) : (
           <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <img
@@ -90,7 +95,8 @@ const ProductDetails = () => {
             <div className="px-0 py-0">
               <div className="border-line mb-8 border-b pb-8">
                 <Eyebrow>
-                  {product.category} / No. {product.id}
+                  {product.category} /{" "}
+                  {t("productDetails.number", { id: product.id })}
                 </Eyebrow>
 
                 <h3 className="mt-4 text-[clamp(40px,6vw,72px)] leading-[1.05] font-bold tracking-tight text-white">
@@ -107,7 +113,7 @@ const ProductDetails = () => {
               </div>
 
               <LabelRadiusLime size="2xs" color="muted">
-                AVAILABLE NOW · COMPLIMENTARY SHIPPING OVER $150
+                {t("productDetails.availability")}
               </LabelRadiusLime>
 
               <Btn
@@ -124,7 +130,9 @@ const ProductDetails = () => {
                 variant="lime"
                 onClick={handleAddProduct}
               >
-                {isSelected ? "Added to bag" : "Add to bag"}
+                {isSelected
+                  ? t("productDetails.addedToBagBtn")
+                  : t("productDetails.addToBag")}
               </Btn>
 
               <Accordion items={items} />

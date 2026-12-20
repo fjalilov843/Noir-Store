@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "shopAll": "جميع المنتجات",
+    "about": "من نحن",
+    "admin": "الإدارة",
+    "signIn": "تسجيل الدخول",
+    "openCart": "فتح السلة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
+  },
+  "footer": {
+    "brandTagline": "قطع مختارة بعناية. صُممت لترافق حياتك اليومية.",
+    "explore": "استكشف",
+    "connect": "تواصل معنا",
+    "nav": {
+      "home": "الرئيسية",
+      "shopAll": "جميع المنتجات",
+      "yourBag": "سلة التسوق"
+    },
+    "getInTouch": "تواصل معنا",
+    "instagram": "Instagram",
+    "copyright": "© {{year}} NOIR STUDIO",
+    "designedForEveryday": "مصممة لكل يوم",
+    "termsPrivacy": "الشروط · الخصوصية"
+  }
+}

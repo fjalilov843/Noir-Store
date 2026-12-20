@@ -1,0 +1,31 @@
+{
+  "labelCart": {
+    "eyebrow": "ВАШ ВЫБОР",
+    "title": "Ваша корзина",
+    "lineItems_one": "{{count}} товар",
+    "lineItems_few": "{{count}} товара",
+    "lineItems_many": "{{count}} товаров",
+    "lineItems_other": "{{count}} товара"
+  },
+  "productList": {
+    "removeItem": "Удалить {{name}}",
+    "summary": {
+      "eyebrow": "ВАШ ЗАКАЗ",
+      "subtotal": "Промежуточный итог",
+      "shipping": "Доставка",
+      "shippingNote": "Рассчитывается при оформлении заказа",
+      "total": "Итого:",
+      "checkout": "Перейти к оформлению",
+      "taxesNote": "Налоги и доставка рассчитываются при оформлении заказа."
+    }
+  },
+  "emptyCart": {
+    "title": "Ваша корзина решила отдохнуть.",
+    "description": "Вас ждут интересные находки.",
+    "cta": "Перейти к коллекции"
+  },
+  "cartBtns": {
+    "continueShopping": "Продолжить покупки",
+    "clearAll": "Очистить всё"
+  }
+}

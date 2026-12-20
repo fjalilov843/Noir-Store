@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./scss/main.css";
 import "./scss/tailwind.css";
 import App from "./App.tsx";
+import "./utils/i18n.ts";
 import {
   MutationCache,
   QueryCache,

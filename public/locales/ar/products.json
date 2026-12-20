@@ -1,0 +1,29 @@
+{
+  "productLabel": {
+    "eyebrow": "مجموعة NOIR",
+    "titleLine1": "اكتشف ما يناسبك",
+    "titleLine2": "كل يوم.",
+    "description": "أشياء عملية بتصميم مدروس وجميل. اكتشف المجموعة كاملة."
+  },
+  "productTool": {
+    "objectsCount": "عدد المنتجات: {{count}}",
+    "searchPlaceholder": "ابحث في المجموعة",
+    "category": {
+      "all": "الكل",
+      "electronics": "إلكترونيات",
+      "living": "للمنزل",
+      "accessories": "إكسسوارات"
+    },
+    "sort": {
+      "featured": "مميز",
+      "priceAsc": "السعر: من الأقل إلى الأعلى",
+      "priceDesc": "السعر: من الأعلى إلى الأقل",
+      "nameAsc": "الاسم: أ–ي"
+    }
+  },
+  "productList": {
+    "emptyEyebrow": "لم يتم العثور على شيء",
+    "emptyTitle": "لا توجد منتجات مطابقة",
+    "emptyText": "جرّب بحثًا آخر أو امسح عوامل التصفية."
+  }
+}

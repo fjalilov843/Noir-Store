@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Главная",
+    "shopAll": "Все товары",
+    "about": "О нас",
+    "admin": "Админ",
+    "signIn": "Войти",
+    "openCart": "Открыть корзину",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
+  },
+  "footer": {
+    "brandTagline": "Продуманные вещи. Для повседневной жизни.",
+    "explore": "разделы",
+    "connect": "связь",
+    "nav": {
+      "home": "Главная",
+      "shopAll": "Все товары",
+      "yourBag": "Ваша корзина"
+    },
+    "getInTouch": "Связаться с нами",
+    "instagram": "Instagram",
+    "copyright": "© {{year}} NOIR STUDIO",
+    "designedForEveryday": "СОЗДАНО ДЛЯ КАЖДОГО ДНЯ",
+    "termsPrivacy": "УСЛОВИЯ · КОНФИДЕНЦИАЛЬНОСТЬ"
+  }
+}

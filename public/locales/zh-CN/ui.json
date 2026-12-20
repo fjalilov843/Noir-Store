@@ -1,0 +1,18 @@
+{
+  "productCard": {
+    "addedToCart": "已加入购物袋：{{name}}",
+    "goToCart": "前往购物袋",
+    "addToBag": "+ 加入购物袋"
+  },
+  "emptyState": {
+    "clearFilters": "清除筛选条件"
+  },
+  "errorState": {
+    "text": "出了点问题",
+    "title": "商品加载失败。请检查网络连接后重试。",
+    "tryAgain": "重试"
+  },
+  "loadingState": {
+    "text": "加载中..."
+  }
+}

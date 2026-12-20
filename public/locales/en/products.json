@@ -1,0 +1,29 @@
+{
+  "productLabel": {
+    "eyebrow": "THE NOIR COLLECTION",
+    "titleLine1": "Find your",
+    "titleLine2": "everyday.",
+    "description": "Useful things, beautifully considered. Explore the full edit."
+  },
+  "productTool": {
+    "objectsCount": "{{count}} objects",
+    "searchPlaceholder": "Search the collection",
+    "category": {
+      "all": "All",
+      "electronics": "Electronics",
+      "living": "Living",
+      "accessories": "Accessories"
+    },
+    "sort": {
+      "featured": "Featured",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "nameAsc": "Name: A–Z"
+    }
+  },
+  "productList": {
+    "emptyEyebrow": "nothing found",
+    "emptyTitle": "No objects match",
+    "emptyText": "Try another search or clear your filters."
+  }
+}

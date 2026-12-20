@@ -1,0 +1,52 @@
+{
+  "label": {
+    "eyebrow": "БЕЗОПАСНОЕ ОФОРМЛЕНИЕ",
+    "title": "Оформление заказа",
+    "backToBag": "Вернуться в корзину"
+  },
+  "emptyPage": {
+    "eyebrow": "НЕЧЕГО ОФОРМЛЯТЬ",
+    "title": "Ваша корзина пуста",
+    "description": "Добавьте товары из коллекции, прежде чем перейти к оформлению заказа.",
+    "cta": "Смотреть коллекцию"
+  },
+  "deliveryPage": {
+    "contactEyebrow": "01 — КОНТАКТЫ",
+    "fullNameLabel": "Полное имя",
+    "fullNamePlaceholder": "Иван Иванов",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "john@email.com",
+    "phoneLabel": "Телефон",
+    "phonePlaceholder": "+1 555 000 00000",
+    "shippingEyebrow": "02 — ДОСТАВКА",
+    "cityLabel": "ГОРОД",
+    "cityPlaceholder": "New York",
+    "addressLabel": "Адрес",
+    "addressPlaceholder": "123 Main St",
+    "zipLabel": "ПОЧТОВЫЙ ИНДЕКС",
+    "zipPlaceholder": "10001",
+    "countryLabel": "СТРАНА",
+    "countryPlaceholder": "США",
+    "paymentEyebrow": "03 — ОПЛАТА",
+    "cardTitle": "Банковская карта",
+    "cardSubtitle": "Visa, Mastercard, Amex",
+    "cashTitle": "Оплата при получении",
+    "cashSubtitle": "Оплатите заказ после доставки",
+    "placeOrder": "Оформить заказ",
+    "taxesNote": "Налоги и доставка рассчитываются при оформлении заказа.",
+    "summary": {
+      "eyebrow": "ВАШ ЗАКАЗ",
+      "subtotal": "Промежуточный итог",
+      "shipping": "Доставка",
+      "shippingNote": "Рассчитывается при оформлении заказа",
+      "total": "Итого:"
+    }
+  },
+  "dialog": {
+    "close": "Закрыть окно",
+    "eyebrow": "ЗАКАЗ ПОДТВЕРЖДЁН",
+    "title": "Спасибо за ваш заказ.",
+    "description": "Мы получили ваш заказ и скоро свяжемся с вами. Подтверждение отправлено на вашу электронную почту.",
+    "cta": "Продолжить покупки"
+  }
+}

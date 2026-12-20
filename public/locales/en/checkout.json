@@ -1,0 +1,52 @@
+{
+  "label": {
+    "eyebrow": "SECURE CHECKOUT",
+    "title": "Checkout",
+    "backToBag": "Back to bag"
+  },
+  "emptyPage": {
+    "eyebrow": "NOTHING TO CHECK OUT",
+    "title": "Your bag is empty",
+    "description": "Add something from the collection before proceeding to checkout.",
+    "cta": "Explore the collection"
+  },
+  "deliveryPage": {
+    "contactEyebrow": "01 — CONTACT",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "John Doe",
+    "emailLabel": "Email",
+    "emailPlaceholder": "john@email.com",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+1 555 000 00000",
+    "shippingEyebrow": "02 — SHIPPING",
+    "cityLabel": "CITY",
+    "cityPlaceholder": "New York",
+    "addressLabel": "Address",
+    "addressPlaceholder": "123 Main St",
+    "zipLabel": "ZIP",
+    "zipPlaceholder": "10001",
+    "countryLabel": "COUNTRY",
+    "countryPlaceholder": "United States",
+    "paymentEyebrow": "03 — PAYMENT",
+    "cardTitle": "Card",
+    "cardSubtitle": "Visa, Mastercard, Amex",
+    "cashTitle": "Cash on delivery",
+    "cashSubtitle": "Pay when the order arrives",
+    "placeOrder": "Place order",
+    "taxesNote": "Taxes and shipping calculated at checkout.",
+    "summary": {
+      "eyebrow": "order summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingNote": "Calculated at checkout",
+      "total": "Total:"
+    }
+  },
+  "dialog": {
+    "close": "Close dialog",
+    "eyebrow": "ORDER CONFIRMED",
+    "title": "Thank you for your order.",
+    "description": "We've received your request and will get in touch shortly. A confirmation has been sent to your email.",
+    "cta": "Continue shopping"
+  }
+}

@@ -1,5 +1,5 @@
-import ProductLabel from "../components/Products/Label";
-import ProductList from "../components/Products/ListProduct";
+import ProductLabel from "../components/Products/ProductLabel";
+import ProductList from "../components/Products/ProductList";
 import ProductTool from "../components/Products/ProductToll";
 import Reveal from "../components/ui/Reveval";
 

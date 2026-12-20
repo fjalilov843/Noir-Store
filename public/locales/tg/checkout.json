@@ -1,0 +1,52 @@
+{
+  "label": {
+    "eyebrow": "БЕХАТАР СОБТ КАРДАНИ ФАРМОИШ",
+    "title": "Сабти фармоиш",
+    "backToBag": "Бозгашт ба сабад"
+  },
+  "emptyPage": {
+    "eyebrow": "ФАРМОИШЕ БАРОИ САБТ НЕСТ",
+    "title": "Сабади шумо холӣ аст",
+    "description": "Пеш аз сабти фармоиш аз маҷмӯа маҳсулот илова кунед.",
+    "cta": "Дидани маҷмӯа"
+  },
+  "deliveryPage": {
+    "contactEyebrow": "01 — ТАМОС",
+    "fullNameLabel": "Ному насаб",
+    "fullNamePlaceholder": "Али Раҳмон",
+    "emailLabel": "Почтаи электронӣ",
+    "emailPlaceholder": "john@email.com",
+    "phoneLabel": "Телефон",
+    "phonePlaceholder": "+1 555 000 00000",
+    "shippingEyebrow": "02 — РАСОНИДАН",
+    "cityLabel": "ШАҲР",
+    "cityPlaceholder": "New York",
+    "addressLabel": "Суроға",
+    "addressPlaceholder": "123 Main St",
+    "zipLabel": "РАМЗИ ПОЧТА",
+    "zipPlaceholder": "10001",
+    "countryLabel": "КИШВАР",
+    "countryPlaceholder": "Иёлоти Муттаҳида",
+    "paymentEyebrow": "03 — ПАРДОХТ",
+    "cardTitle": "Корти бонкӣ",
+    "cardSubtitle": "Visa, Mastercard, Amex",
+    "cashTitle": "Пардохт ҳангоми қабул",
+    "cashSubtitle": "Пас аз расидани фармоиш пардохт кунед",
+    "placeOrder": "Сабти фармоиш",
+    "taxesNote": "Андозҳо ва расонидан ҳангоми сабти фармоиш ҳисоб карда мешаванд.",
+    "summary": {
+      "eyebrow": "ҶАМЪБАСТИ ФАРМОИШ",
+      "subtotal": "Ҷамъи умумӣ",
+      "shipping": "Расонидан",
+      "shippingNote": "Ҳангоми сабти фармоиш ҳисоб карда мешавад",
+      "total": "Ҳамагӣ:"
+    }
+  },
+  "dialog": {
+    "close": "Пӯшидани равзана",
+    "eyebrow": "ФАРМОИШ ТАСДИҚ ШУД",
+    "title": "Барои фармоишатон ташаккур.",
+    "description": "Мо фармоиши шуморо қабул кардем ва ба зудӣ бо шумо тамос мегирем. Тасдиқ ба почтаи электронии шумо фиристода шуд.",
+    "cta": "Идомаи харид"
+  }
+}

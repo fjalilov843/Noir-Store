@@ -7,9 +7,9 @@ import Admin from "../pages/Admin";
 import Cart from "../pages/Cart";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
-import NotFound from "../pages/NotFoundPage";
 import About from "../pages/About";
 import Checkout from "../pages/Checkout";
+import NotFoundPage from "../pages/NotFoundPage";
 
 export const router = createBrowserRouter([
   {
@@ -50,7 +50,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "*",
-        element: <NotFound />,
+        element: <NotFoundPage />,
       },
       {
         path: "checkout",

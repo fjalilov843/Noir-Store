@@ -1,0 +1,18 @@
+{
+  "productCard": {
+    "addedToCart": "Added to cart: {{name}}",
+    "goToCart": "Go to cart",
+    "addToBag": "+ Add to bag"
+  },
+  "emptyState": {
+    "clearFilters": "Clear filters"
+  },
+  "errorState": {
+    "text": "Something went wrong",
+    "title": "We couldn't load the products. Check your connection and try again.",
+    "tryAgain": "Try again"
+  },
+  "loadingState": {
+    "text": "Loading..."
+  }
+}

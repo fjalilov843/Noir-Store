@@ -1,0 +1,20 @@
+{
+  "productDetails": {
+    "back": "رجوع",
+    "loading": "جارٍ تحميل المنتج",
+    "emptyEyebrow": "لم يتم العثور على شيء",
+    "emptyTitle": "لا توجد منتجات مطابقة",
+    "number": "رقم {{id}}",
+    "availability": "متوفر الآن · شحن مجاني للطلبات التي تزيد عن $150",
+    "addToBag": "أضف إلى السلة",
+    "addedToBagBtn": "تمت الإضافة إلى السلة",
+    "addedToBag": "تمت الإضافة إلى السلة: {{name}}",
+    "goToCart": "الانتقال إلى السلة",
+    "accordion": {
+      "materialsTitle": "المواد والتفاصيل",
+      "noDetails": "لا توجد تفاصيل إضافية.",
+      "shippingTitle": "الشحن والإرجاع",
+      "noShipping": "معلومات الشحن غير متوفرة."
+    }
+  }
+}

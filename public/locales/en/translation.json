@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Home",
+    "shopAll": "Shop all",
+    "about": "About",
+    "admin": "Admin",
+    "signIn": "Sign in",
+    "openCart": "Open cart",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "brandTagline": "Objects with intention. Made to live with.",
+    "explore": "explore",
+    "connect": "connect",
+    "nav": {
+      "home": "Home",
+      "shopAll": "Shop all",
+      "yourBag": "Your bag"
+    },
+    "getInTouch": "Get in touch",
+    "instagram": "Instagram",
+    "copyright": "© {{year}} NOIR STUDIO",
+    "designedForEveryday": "DESIGNED FOR EVERYDAY",
+    "termsPrivacy": "TERMS · PRIVACY"
+  }
+}

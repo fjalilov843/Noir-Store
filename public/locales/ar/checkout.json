@@ -1,0 +1,52 @@
+{
+  "label": {
+    "eyebrow": "إتمام دفع آمن",
+    "title": "إتمام الطلب",
+    "backToBag": "العودة إلى السلة"
+  },
+  "emptyPage": {
+    "eyebrow": "لا توجد منتجات لإتمام الطلب",
+    "title": "سلتك فارغة",
+    "description": "أضف منتجات من المجموعة قبل المتابعة إلى إتمام الطلب.",
+    "cta": "اكتشف المجموعة"
+  },
+  "deliveryPage": {
+    "contactEyebrow": "01 — معلومات الاتصال",
+    "fullNameLabel": "الاسم الكامل",
+    "fullNamePlaceholder": "محمد علي",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "john@email.com",
+    "phoneLabel": "رقم الهاتف",
+    "phonePlaceholder": "+1 555 000 00000",
+    "shippingEyebrow": "02 — التوصيل",
+    "cityLabel": "المدينة",
+    "cityPlaceholder": "New York",
+    "addressLabel": "العنوان",
+    "addressPlaceholder": "123 Main St",
+    "zipLabel": "الرمز البريدي",
+    "zipPlaceholder": "10001",
+    "countryLabel": "الدولة",
+    "countryPlaceholder": "الولايات المتحدة",
+    "paymentEyebrow": "03 — الدفع",
+    "cardTitle": "بطاقة مصرفية",
+    "cardSubtitle": "Visa, Mastercard, Amex",
+    "cashTitle": "الدفع عند الاستلام",
+    "cashSubtitle": "ادفع عند وصول الطلب",
+    "placeOrder": "تأكيد الطلب",
+    "taxesNote": "تُحتسب الضرائب وتكاليف الشحن عند إتمام الطلب.",
+    "summary": {
+      "eyebrow": "ملخص الطلب",
+      "subtotal": "المجموع الفرعي",
+      "shipping": "الشحن",
+      "shippingNote": "يُحتسب عند إتمام الطلب",
+      "total": "الإجمالي:"
+    }
+  },
+  "dialog": {
+    "close": "إغلاق النافذة",
+    "eyebrow": "تم تأكيد الطلب",
+    "title": "شكرًا لك على طلبك.",
+    "description": "لقد استلمنا طلبك وسنتواصل معك قريبًا. تم إرسال رسالة تأكيد إلى بريدك الإلكتروني.",
+    "cta": "مواصلة التسوق"
+  }
+}

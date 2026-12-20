@@ -2,10 +2,11 @@ import { ArrowRight, Trash } from "lucide-react";
 import { useCart } from "../../hooks/useCart";
 import Eyebrow from "../ui/Eyebrow";
 import Btn from "../ui/Btn";
+import { useTranslation } from "react-i18next";
 
 const ProductList = () => {
-  const { items, decrease, increase, removeItem, totalPrice, totalCount } =
-    useCart();
+  const { t } = useTranslation("cart");
+  const { items, decrease, increase, removeItem, totalPrice } = useCart();
   return (
     <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-[1fr_380px] lg:gap-16">
       <div className="flex flex-col gap-0">
@@ -55,7 +56,9 @@ const ProductList = () => {
             <button
               onClick={() => removeItem(el.product.id)}
               className="text-muted-light ease-smooth hover:text-danger focus-visible:text-danger absolute right-0 bottom-6 cursor-pointer transition-colors duration-200 focus-visible:outline-none sm:bottom-8"
-              aria-label={`Remove ${el.product.name}`}
+              aria-label={t("productList.removeItem", {
+                name: el.product.name,
+              })}
             >
               <Trash size={18} />
             </button>
@@ -64,19 +67,27 @@ const ProductList = () => {
       </div>
 
       <div className="bg-surface-hover w-full max-w-full px-6 py-6 sm:px-8 sm:py-8 lg:max-w-[380px] lg:justify-self-end">
-        <Eyebrow>order summary</Eyebrow>
+        <Eyebrow>{t("productList.summary.eyebrow")}</Eyebrow>
 
         <div className="border-line mt-6 flex items-center justify-between gap-4 border-b py-4">
-          <span className="text-md text-muted">Subtotal</span>
+          <span className="text-md text-muted">
+            {t("productList.summary.subtotal")}
+          </span>
           <span className="text-md font-bold text-white">${totalPrice}</span>
         </div>
         <div className="border-line flex items-center justify-between gap-4 border-b py-4">
-          <span className="text-md text-muted">Shipping</span>
-          <span className="text-md text-muted">Calculated at checkout</span>
+          <span className="text-md text-muted">
+            {t("productList.summary.shipping")}
+          </span>
+          <span className="text-md text-muted">
+            {t("productList.summary.shippingNote")}
+          </span>
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
-          <h5 className="text-xl text-white">Total:</h5>
+          <h5 className="text-xl text-white">
+            {t("productList.summary.total")}
+          </h5>
           <span className="text-3xl font-bold text-white">${totalPrice}</span>
         </div>
 
@@ -86,11 +97,11 @@ const ProductList = () => {
           to="/checkout"
           icon={<ArrowRight />}
         >
-          Continue to checkout
+          {t("productList.summary.checkout")}
         </Btn>
 
         <p className="text-muted mt-4 text-sm">
-          Taxes and shipping calculated at checkout.
+          {t("productList.summary.taxesNote")}
         </p>
       </div>
     </div>

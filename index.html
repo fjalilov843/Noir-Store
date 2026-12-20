@@ -1,22 +1,90 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="format-detection" content="telephone=no" />
 
-    <title></title>
-    <meta name="description" content="" />
+    <title>NOIR — Curated goods for modern living</title>
+    <meta
+      name="description"
+      content="NOIR — продуманные вещи для повседневной жизни. Мебель, свет, посуда и аксессуары. Доставка по миру."
+    />
     <meta name="robots" content="index, follow" />
+    <meta name="author" content="NOIR STUDIO" />
 
+    <!-- Canonical + hreflang -->
+    <!-- <link rel="canonical" href="https://noir.example.com/" />
+    <link rel="alternate" hreflang="ru" href="https://noir.example.com/ru/" />
+    <link rel="alternate" hreflang="en" href="https://noir.example.com/en/" />
+    <link rel="alternate" hreflang="tg" href="https://noir.example.com/tg/" />
+    <link rel="alternate" hreflang="ar" href="https://noir.example.com/ar/" />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://noir.example.com/zh-CN/"
+    /> -->
+    <!-- <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://noir.example.com/"
+    /> -->
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#d5ff3f" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Theme -->
+    <meta
+      name="theme-color"
+      content="#101110"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f6f5fb"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph -->
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="tg_TJ" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="" />
-    <meta property="og:description" content="" />
-    <meta property="og:image" content="" />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="" />
+    <meta
+      property="og:title"
+      content="NOIR — Curated goods for modern living"
+    />
+    <meta
+      property="og:description"
+      content="Thoughtful objects. Considered design. A little more meaning in the everyday."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="NOIR — curated goods for modern living"
+    />
+    <!-- <meta property="og:url" content="http://localhost:5173" /> -->
+    <meta property="og:site_name" content="NOIR" />
 
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="NOIR — Curated goods for modern living"
+    />
+    <meta
+      name="twitter:description"
+      content="Thoughtful objects. Considered design. A little more meaning in the everyday."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Theme init (anti-FOUC) -->
     <script>
       (function () {
         var t = localStorage.getItem("theme");
@@ -29,12 +97,18 @@
       })();
     </script>
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link
+      rel="preload"
+      href="/locales/en/translation.json"
+      as="fetch"
+      crossorigin="anonymous"
+    />
   </head>
 
   <body>
     <div id="root"></div>
+    <noscript>Включите JavaScript, чтобы пользоваться магазином NOIR.</noscript>
 
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

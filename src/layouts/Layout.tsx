@@ -1,12 +1,10 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Footer from "./Footer";
 import Header from "./Header";
-import { useScrollTop } from "../hooks/useScrollTop";
 import { ToastContainer, ToastProvider } from "../components/Toast";
 import { CartProvider } from "../context/CartProvider";
 
 const Layout = () => {
-  useScrollTop();
   return (
     <CartProvider>
       <ToastProvider>

@@ -2,8 +2,10 @@ import { NavLink } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
 import { ArrowLeft } from "lucide-react";
 import Btn from "../ui/Btn";
+import { useTranslation } from "react-i18next";
 
 const CartBtns = () => {
+  const { t } = useTranslation("cart");
   const { clear, items } = useCart();
   return (
     <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
@@ -12,11 +14,11 @@ const CartBtns = () => {
         to={"/products"}
       >
         <ArrowLeft size={16} />
-        Continue shopping
+        {t("cartBtns.continueShopping")}
       </NavLink>
       {items.length === 0 || !items ? null : (
         <Btn variant="danger" onClick={clear} className="w-full sm:w-auto">
-          Clear All
+          {t("cartBtns.clearAll")}
         </Btn>
       )}
     </div>

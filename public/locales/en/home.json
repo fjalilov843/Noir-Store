@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "CURATED GOODS FOR MODERN LIVING",
+    "est": "EST. 2018",
+    "titleLine1": "Less, but",
+    "titleLine2": "better.",
+    "description": "Thoughtful objects. Considered design. A little more meaning in the everyday.",
+    "cta": "Explore collection",
+    "slide": "01 / 03",
+    "scroll": "SCROLL TO DISCOVER"
+  },
+  "believeSection": {
+    "eyebrow": "THE NOIR POINT OF VIEW",
+    "line1": "We believe the things you live with should do more than fill a space. They should",
+    "line2": "earn their place."
+  },
+  "label": {
+    "eyebrow": "THE EDIT / 001",
+    "title": "Objects of desire.",
+    "description": "A considered collection of essentials, selected for form, function and feeling."
+  },
+  "productList": {
+    "loading": "Loading products",
+    "emptyEyebrow": "noting found",
+    "emptyTitle": "No objects match",
+    "viewAll": "View all products"
+  },
+  "discoverCollection": {
+    "imageAlt": "Ceramic set on a table",
+    "eyebrow": "DESIGN WITH PURPOSE",
+    "titleLine1": "Every detail has a",
+    "titleLine2": "reason.",
+    "description": "We look for honest materials, lasting forms and the quiet confidence of things made well. No noise. No excess. Just the good stuff.",
+    "cta": "Discover collection"
+  },
+  "footerHome": {
+    "eyebrow": "A NOTE ON LESS",
+    "titleLine1": "Keep what",
+    "titleLine2": "matters.",
+    "description": "Objects that make the everyday feel exceptional.",
+    "cta": "Shop NOIR"
+  }
+}

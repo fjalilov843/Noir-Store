@@ -1,0 +1,8 @@
+{
+  "notFound": {
+    "eyebrow": "ERROR 404",
+    "title": "This page took a breather.",
+    "description": "The page you are looking for doesn't exist or has been moved.",
+    "cta": "Back to collection"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "为现代生活精选好物",
+    "est": "创立于 2018 年",
+    "titleLine1": "少一些，",
+    "titleLine2": "更好。",
+    "description": "用心甄选的好物。考究的设计。让日常生活多一份意义。",
+    "cta": "探索系列",
+    "slide": "01 / 03",
+    "scroll": "向下滚动，探索更多"
+  },
+  "believeSection": {
+    "eyebrow": "NOIR 的设计理念",
+    "line1": "我们相信，陪伴你日常生活的物品不应只是填满空间，更应该",
+    "line2": "真正值得拥有一席之地。"
+  },
+  "label": {
+    "eyebrow": "精选系列 / 001",
+    "title": "令人心动的好物。",
+    "description": "精心甄选的生活必需品系列，兼顾造型、功能与质感。"
+  },
+  "productList": {
+    "loading": "正在加载商品",
+    "emptyEyebrow": "未找到商品",
+    "emptyTitle": "没有符合条件的商品",
+    "viewAll": "查看全部商品"
+  },
+  "discoverCollection": {
+    "imageAlt": "摆放在桌上的陶瓷套装",
+    "eyebrow": "有理念的设计",
+    "titleLine1": "每个细节",
+    "titleLine2": "都有意义。",
+    "description": "我们寻找真实的材质、经久耐看的造型，以及精工好物所蕴含的内敛之美。不喧哗，不多余，只留下真正美好的事物。",
+    "cta": "探索精选系列"
+  },
+  "footerHome": {
+    "eyebrow": "少即是多",
+    "titleLine1": "留下",
+    "titleLine2": "真正重要的。",
+    "description": "让日常生活变得与众不同的好物。",
+    "cta": "选购 NOIR"
+  }
+}

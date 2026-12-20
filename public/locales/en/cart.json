@@ -1,0 +1,29 @@
+{
+  "labelCart": {
+    "eyebrow": "YOUR SELECTION",
+    "title": "Your bag",
+    "lineItems_one": "{{count}} line item",
+    "lineItems_other": "{{count}} line items"
+  },
+  "productList": {
+    "removeItem": "Remove {{name}}",
+    "summary": {
+      "eyebrow": "order summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingNote": "Calculated at checkout",
+      "total": "Total:",
+      "checkout": "Continue to checkout",
+      "taxesNote": "Taxes and shipping calculated at checkout."
+    }
+  },
+  "emptyCart": {
+    "title": "Your bag is taking a breather.",
+    "description": "Good things are waiting to be found.",
+    "cta": "Explore the collection"
+  },
+  "cartBtns": {
+    "continueShopping": "Continue shopping",
+    "clearAll": "Clear All"
+  }
+}

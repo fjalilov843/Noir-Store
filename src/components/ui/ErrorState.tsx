@@ -1,4 +1,5 @@
 import Btn from "./Btn";
+import { useTranslation } from "react-i18next";
 
 type ErrorProps = {
   text?: string;
@@ -7,22 +8,22 @@ type ErrorProps = {
   error?: unknown;
 };
 
-const ErrorState = ({
-  error,
-  onRetry,
-  text = "Something went wrong",
-  title = "We couldn't load the products. Check your connection and try again.",
-}: ErrorProps) => {
+const ErrorState = ({ error, onRetry, text, title }: ErrorProps) => {
+  const { t } = useTranslation("ui");
+
+  const resolvedText = text ?? t("errorState.text");
+  const resolvedTitle = title ?? t("errorState.title");
+
   return (
     <div className="noir-container mt-12 flex flex-col items-center gap-4 py-16 text-center">
       <p className="text-danger max-w-[480px] text-xl">
-        {error instanceof Error ? error.message : text}
+        {error instanceof Error ? error.message : resolvedText}
       </p>
 
-      <p className="text-muted text-md max-w-[420px]">{title}</p>
+      <p className="text-muted text-md max-w-[420px]">{resolvedTitle}</p>
 
       <Btn variant="secondary" onClick={onRetry}>
-        Try again
+        {t("errorState.tryAgain")}
       </Btn>
     </div>
   );

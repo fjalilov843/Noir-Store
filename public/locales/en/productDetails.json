@@ -1,0 +1,20 @@
+{
+  "productDetails": {
+    "back": "Back",
+    "loading": "Loading product",
+    "emptyEyebrow": "NOTHING FOUND",
+    "emptyTitle": "No objects match",
+    "number": "No. {{id}}",
+    "availability": "AVAILABLE NOW · COMPLIMENTARY SHIPPING OVER $150",
+    "addToBag": "Add to bag",
+    "addedToBagBtn": "Added to bag",
+    "addedToBag": "Added to bag: {{name}}",
+    "goToCart": "Go to cart",
+    "accordion": {
+      "materialsTitle": "Materials & details",
+      "noDetails": "No details provided.",
+      "shippingTitle": "Shipping & returns",
+      "noShipping": "Shipping information not available."
+    }
+  }
+}

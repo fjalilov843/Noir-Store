@@ -1,0 +1,40 @@
+{
+  "aboutHero": {
+    "eyebrow": "ABOUT NOIR",
+    "titleLine1": "Hi, we're Noir",
+    "description": "A small team that loves things made well. We pick every piece ourselves, and we only sell what we'd happily keep at home."
+  },
+  "aboutStory": {
+    "eyebrow": "HOW IT STARTED",
+    "paragraph1": "Noir began with a frustration. We kept looking for a good lamp, a solid shelf, a simple mug, and kept finding things that looked great in photos and fell apart in real life.",
+    "paragraph2": "So we started doing the searching for you. We visit workshops, talk to the people who make things, and test pieces in our own homes before they ever reach the shop. If we wouldn't use it, you won't find it here.",
+    "paragraph3": "{{years}} years later we're still small, still picky, and still answering every message ourselves.",
+    "metrics": {
+      "pieces": "Pieces we love",
+      "makers": "Makers we know by name",
+      "years": "And still learning",
+      "person": "Real person on every reply"
+    }
+  },
+  "aboutValues": {
+    "eyebrow": "WHAT WE CARE ABOUT",
+    "values": {
+      "materials": {
+        "title": "Honest materials",
+        "text": "Real wood, metal, glass and fabric. Things that get better with wear, not worse."
+      },
+      "lasting": {
+        "title": "Made to last",
+        "text": "We skip trends. A good piece should still feel right in ten years, long after the fashion has moved on."
+      },
+      "used": {
+        "title": "Meant to be used",
+        "text": "Pretty is nice, but your things should work every day. If it's not comfortable to live with, it's not for us."
+      }
+    }
+  },
+  "aboutCTA": {
+    "title": "Come have a look around",
+    "cta": "Browse the collection"
+  }
+}

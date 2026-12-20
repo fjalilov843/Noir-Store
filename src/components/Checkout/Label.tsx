@@ -1,17 +1,20 @@
 import { NavLink } from "react-router-dom";
 import Eyebrow from "../ui/Eyebrow";
 import { ArrowLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const Label = () => {
+  const { t } = useTranslation("checkout");
   return (
-    <div className="border-line noir-container flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:pb-8">
+    <div className="border-line flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:pb-8">
       <div className="min-w-0">
-        <Eyebrow>SECURE CHECKOUT</Eyebrow>
+        <Eyebrow>{t("label.eyebrow")}</Eyebrow>
         <h2
           className="font-heading leading-heading tracking-heading mt-2 text-8xl font-bold text-white sm:mt-3"
           style={{ fontSize: "clamp(48px, 7vw, 60px)" }}
         >
-          Checkout<span className="text-lime">.</span>
+          {t("label.title")}
+          <span className="text-lime">.</span>
         </h2>
       </div>
       <NavLink
@@ -19,7 +22,7 @@ const Label = () => {
         to={"/products"}
       >
         <ArrowLeft size={16} />
-        Back to bag
+        {t("label.backToBag")}
       </NavLink>
     </div>
   );

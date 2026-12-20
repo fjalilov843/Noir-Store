@@ -1,0 +1,29 @@
+{
+  "labelCart": {
+    "eyebrow": "اختياراتك",
+    "title": "سلة التسوق",
+    "lineItems_one": "{{count}} عنصر",
+    "lineItems_other": "{{count}} عنصرًا"
+  },
+  "productList": {
+    "removeItem": "إزالة {{name}}",
+    "summary": {
+      "eyebrow": "ملخص الطلب",
+      "subtotal": "المجموع الفرعي",
+      "shipping": "الشحن",
+      "shippingNote": "يُحتسب عند إتمام الطلب",
+      "total": "الإجمالي:",
+      "checkout": "متابعة إلى إتمام الطلب",
+      "taxesNote": "تُحتسب الضرائب وتكاليف الشحن عند إتمام الطلب."
+    }
+  },
+  "emptyCart": {
+    "title": "سلتك تأخذ استراحة قصيرة.",
+    "description": "هناك أشياء جميلة بانتظار اكتشافك.",
+    "cta": "اكتشف المجموعة"
+  },
+  "cartBtns": {
+    "continueShopping": "مواصلة التسوق",
+    "clearAll": "مسح الكل"
+  }
+}

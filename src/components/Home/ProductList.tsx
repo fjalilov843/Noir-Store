@@ -5,16 +5,21 @@ import ProductCard from "../ui/ProductCard";
 import LoadingState from "../ui/LoadingState";
 import ErrorState from "../ui/ErrorState";
 import EmptyState from "../ui/EmptyState";
-import { useEffect } from "react";
-import { useToast } from "../Toast";
+import { useTranslation } from "react-i18next";
 
 const ProductList = () => {
+  const { t } = useTranslation("home");
   const { data: products, isError, refetch, isPending, error } = useProducts();
 
-  if (isPending) return <LoadingState text="Loading products" />;
+  if (isPending) return <LoadingState text={t("productList.loading")} />;
   if (isError) return <ErrorState error={error} onRetry={refetch} />;
   if (!products || products.length === 0)
-    return <EmptyState eyebrow="noting found" title="No objects match" />;
+    return (
+      <EmptyState
+        eyebrow={t("productList.emptyEyebrow")}
+        title={t("productList.emptyTitle")}
+      />
+    );
 
   return (
     <>
@@ -30,7 +35,7 @@ const ProductList = () => {
           icon={<ArrowRight size={16} strokeWidth={1.6} />}
           to="/products"
         >
-          View all products
+          {t("productList.viewAll")}
         </Btn>
       </div>
     </>

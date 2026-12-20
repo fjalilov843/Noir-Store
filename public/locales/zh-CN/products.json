@@ -1,0 +1,29 @@
+{
+  "productLabel": {
+    "eyebrow": "NOIR 精选系列",
+    "titleLine1": "寻找属于你的",
+    "titleLine2": "日常好物。",
+    "description": "实用好物，设计考究。探索完整精选系列。"
+  },
+  "productTool": {
+    "objectsCount": "共 {{count}} 件商品",
+    "searchPlaceholder": "搜索精选系列",
+    "category": {
+      "all": "全部",
+      "electronics": "电子产品",
+      "living": "家居生活",
+      "accessories": "配饰"
+    },
+    "sort": {
+      "featured": "精选推荐",
+      "priceAsc": "价格：从低到高",
+      "priceDesc": "价格：从高到低",
+      "nameAsc": "名称：A–Z"
+    }
+  },
+  "productList": {
+    "emptyEyebrow": "未找到商品",
+    "emptyTitle": "没有符合条件的商品",
+    "emptyText": "请尝试其他搜索词，或清除筛选条件。"
+  }
+}

@@ -5,12 +5,14 @@ import { useCart } from "../../hooks/useCart";
 import Btn from "../ui/Btn";
 import { ArrowRight } from "lucide-react";
 import Dialog from "./Dialog";
+import { useTranslation } from "react-i18next";
 
 type DeliveryPageProps = {
   openDialog: () => void;
 };
 
 const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
+  const { t } = useTranslation("checkout");
   const [isPayment, setIsPayment] = useState("card");
 
   const handlePlaceOrder = () => {
@@ -18,45 +20,62 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
     openDialog();
   };
   const { items, totalPrice, clear } = useCart();
+
   return (
     <div className="flex flex-col justify-between gap-10 py-16 sm:gap-12 sm:py-20 lg:flex-row lg:items-start lg:gap-16 lg:py-24">
       <div className="flex w-full flex-col gap-10">
         <div className="border-line border-b pb-10">
-          <Eyebrow>01 — CONTACT</Eyebrow>
+          <Eyebrow>{t("deliveryPage.contactEyebrow")}</Eyebrow>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field
               type="text"
-              placeholder="John Doe"
-              label="Full name"
+              placeholder={t("deliveryPage.fullNamePlaceholder")}
+              label={t("deliveryPage.fullNameLabel")}
               className="sm:col-span-2"
             />
-            <Field type="email" placeholder="john@email.com" label="Email" />
-            <Field type="phone" label="Phone" placeholder="+1 555 000 00000" />
+            <Field
+              type="email"
+              placeholder={t("deliveryPage.emailPlaceholder")}
+              label={t("deliveryPage.emailLabel")}
+            />
+            <Field
+              type="phone"
+              label={t("deliveryPage.phoneLabel")}
+              placeholder={t("deliveryPage.phonePlaceholder")}
+            />
           </div>
         </div>
 
         <div className="border-line border-b py-10">
-          <Eyebrow>02 — SHIPPING</Eyebrow>
+          <Eyebrow>{t("deliveryPage.shippingEyebrow")}</Eyebrow>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field type="city" label="CITY" placeholder="New York" />
-            <Field type="address" label="Address" placeholder="123 Main St" />
+            <Field
+              type="city"
+              label={t("deliveryPage.cityLabel")}
+              placeholder={t("deliveryPage.cityPlaceholder")}
+            />
+            <Field
+              type="address"
+              label={t("deliveryPage.addressLabel")}
+              placeholder={t("deliveryPage.addressPlaceholder")}
+            />
             <Field
               type="zip"
-              label="ZIP"
-              placeholder="10001"
+              label={t("deliveryPage.zipLabel")}
+              placeholder={t("deliveryPage.zipPlaceholder")}
               className="sm:col-span-2"
             />
             <Field
               type="Country"
-              label="COUNTRY"
-              placeholder="United States"
+              label={t("deliveryPage.countryLabel")}
+              placeholder={t("deliveryPage.countryPlaceholder")}
               className="sm:col-span-2"
             />
           </div>
         </div>
 
         <div>
-          <Eyebrow>03 — PAYMENT</Eyebrow>
+          <Eyebrow>{t("deliveryPage.paymentEyebrow")}</Eyebrow>
           <div className="mt-6 flex flex-col gap-4">
             <label
               className={`ease-smooth flex cursor-pointer items-start gap-4 border p-4 transition-colors duration-200 sm:p-5 ${
@@ -73,9 +92,11 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
                 className="accent-lime mt-1"
               />
               <div>
-                <h4 className="mb-1 text-lg font-semibold text-white">Card</h4>
+                <h4 className="mb-1 text-lg font-semibold text-white">
+                  {t("deliveryPage.cardTitle")}
+                </h4>
                 <span className="text-muted text-base">
-                  Visa, Mastercard, Amex
+                  {t("deliveryPage.cardSubtitle")}
                 </span>
               </div>
             </label>
@@ -96,10 +117,10 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
               />
               <div>
                 <h4 className="mb-1 text-lg font-semibold text-white">
-                  Cash on delivery
+                  {t("deliveryPage.cashTitle")}
                 </h4>
                 <span className="text-muted text-base">
-                  Pay when the order arrives
+                  {t("deliveryPage.cashSubtitle")}
                 </span>
               </div>
             </label>
@@ -108,7 +129,7 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
       </div>
 
       <div className="border-line bg-surface-hover mx-auto flex w-full max-w-[380px] flex-col gap-4 border px-6 py-6 sm:px-8 sm:py-8 lg:sticky lg:top-24 lg:mx-0 lg:shrink-0">
-        <Eyebrow>order summary</Eyebrow>
+        <Eyebrow>{t("deliveryPage.summary.eyebrow")}</Eyebrow>
         {items.map((el) => (
           <div
             key={el.product.id}
@@ -137,16 +158,24 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
         ))}
 
         <div className="border-line mt-6 flex items-center justify-between gap-4 border-b py-4">
-          <span className="text-md text-muted">Subtotal</span>
+          <span className="text-md text-muted">
+            {t("deliveryPage.summary.subtotal")}
+          </span>
           <span className="text-md font-bold text-white">${totalPrice}</span>
         </div>
         <div className="border-line flex items-center justify-between gap-4 border-b py-4">
-          <span className="text-md text-muted">Shipping</span>
-          <span className="text-md text-muted">Calculated at checkout</span>
+          <span className="text-md text-muted">
+            {t("deliveryPage.summary.shipping")}
+          </span>
+          <span className="text-md text-muted">
+            {t("deliveryPage.summary.shippingNote")}
+          </span>
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
-          <h5 className="text-xl text-white">Total:</h5>
+          <h5 className="text-xl text-white">
+            {t("deliveryPage.summary.total")}
+          </h5>
           <span className="text-3xl font-bold text-white">${totalPrice}</span>
         </div>
 
@@ -156,11 +185,9 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
           icon={<ArrowRight />}
           onClick={handlePlaceOrder}
         >
-          Place order
+          {t("deliveryPage.placeOrder")}
         </Btn>
-        <p className="text-muted mt-4 text-sm">
-          Taxes and shipping calculated at checkout.
-        </p>
+        <p className="text-muted mt-4 text-sm">{t("deliveryPage.taxesNote")}</p>
       </div>
     </div>
   );

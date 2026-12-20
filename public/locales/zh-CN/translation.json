@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "首页",
+    "shopAll": "全部商品",
+    "about": "关于我们",
+    "admin": "管理",
+    "signIn": "登录",
+    "openCart": "打开购物袋",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "footer": {
+    "brandTagline": "用心甄选的好物，融入日常生活。",
+    "explore": "探索",
+    "connect": "联系我们",
+    "nav": {
+      "home": "首页",
+      "shopAll": "全部商品",
+      "yourBag": "购物袋"
+    },
+    "getInTouch": "与我们联系",
+    "instagram": "Instagram",
+    "copyright": "© {{year}} NOIR STUDIO",
+    "designedForEveryday": "为日常生活而设计",
+    "termsPrivacy": "条款 · 隐私"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "productLabel": {
+    "eyebrow": "МАЪМУАИ NOIR",
+    "titleLine1": "Чизи худро",
+    "titleLine2": "барои ҳар рӯз ёбед.",
+    "description": "Ашёи муфид бо тарҳи зебо ва бомулоҳиза. Тамоми маҷмӯаро бубинед."
+  },
+  "productTool": {
+    "objectsCount": "Ашё: {{count}}",
+    "searchPlaceholder": "Ҷустуҷӯ дар маҷмӯа",
+    "category": {
+      "all": "Ҳама",
+      "electronics": "Электроника",
+      "living": "Барои хона",
+      "accessories": "Лавозимот"
+    },
+    "sort": {
+      "featured": "Пешниҳодшуда",
+      "priceAsc": "Нарх: аз арзон ба гарон",
+      "priceDesc": "Нарх: аз гарон ба арзон",
+      "nameAsc": "Ном: А–Я"
+    }
+  },
+  "productList": {
+    "emptyEyebrow": "ЧИЗЕ ЁФТ НАШУД",
+    "emptyTitle": "Маҳсулоти мувофиқ ёфт нашуд",
+    "emptyText": "Ҷустуҷӯи дигарро санҷед ё филтрҳоро тоза кунед."
+  }
+}

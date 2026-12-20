@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Асосӣ",
+    "shopAll": "Ҳамаи маҳсулот",
+    "about": "Дар бораи мо",
+    "admin": "Маъмур",
+    "signIn": "Ворид шудан",
+    "openCart": "Кушодани сабад",
+    "openMenu": "Кушодани меню",
+    "closeMenu": "Пӯшидани меню"
+  },
+  "footer": {
+    "brandTagline": "Ашёи боандеша интихобшуда. Барои зиндагии ҳаррӯза.",
+    "explore": "бахшҳо",
+    "connect": "робита",
+    "nav": {
+      "home": "Асосӣ",
+      "shopAll": "Ҳамаи маҳсулот",
+      "yourBag": "Сабади шумо"
+    },
+    "getInTouch": "Бо мо дар тамос шавед",
+    "instagram": "Instagram",
+    "copyright": "© {{year}} NOIR STUDIO",
+    "designedForEveryday": "БАРОИ ҲАР РӮЗ ТАРҲРЕЗӢ ШУДААСТ",
+    "termsPrivacy": "ШАРОИТ · МАХФИЯТ"
+  }
+}

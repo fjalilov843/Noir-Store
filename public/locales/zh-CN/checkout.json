@@ -1,0 +1,52 @@
+{
+  "label": {
+    "eyebrow": "安全结账",
+    "title": "结账",
+    "backToBag": "返回购物袋"
+  },
+  "emptyPage": {
+    "eyebrow": "暂无可结账商品",
+    "title": "购物袋是空的",
+    "description": "请先从商品系列中添加商品，再继续结账。",
+    "cta": "探索系列"
+  },
+  "deliveryPage": {
+    "contactEyebrow": "01 — 联系信息",
+    "fullNameLabel": "姓名",
+    "fullNamePlaceholder": "张三",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "john@email.com",
+    "phoneLabel": "电话号码",
+    "phonePlaceholder": "+1 555 000 00000",
+    "shippingEyebrow": "02 — 配送信息",
+    "cityLabel": "城市",
+    "cityPlaceholder": "New York",
+    "addressLabel": "详细地址",
+    "addressPlaceholder": "123 Main St",
+    "zipLabel": "邮政编码",
+    "zipPlaceholder": "10001",
+    "countryLabel": "国家",
+    "countryPlaceholder": "美国",
+    "paymentEyebrow": "03 — 支付方式",
+    "cardTitle": "银行卡",
+    "cardSubtitle": "Visa, Mastercard, Amex",
+    "cashTitle": "货到付款",
+    "cashSubtitle": "收到订单后付款",
+    "placeOrder": "提交订单",
+    "taxesNote": "税费和配送费将在结账时计算。",
+    "summary": {
+      "eyebrow": "订单摘要",
+      "subtotal": "商品小计",
+      "shipping": "配送费",
+      "shippingNote": "结账时计算",
+      "total": "总计："
+    }
+  },
+  "dialog": {
+    "close": "关闭弹窗",
+    "eyebrow": "订单已确认",
+    "title": "感谢您的订购。",
+    "description": "我们已收到您的订单，很快会与您联系。确认邮件已发送至您的电子邮箱。",
+    "cta": "继续购物"
+  }
+}

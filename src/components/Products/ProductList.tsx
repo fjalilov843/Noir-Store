@@ -6,8 +6,10 @@ import { useSearchParams } from "react-router-dom";
 import LoadingState from "../ui/LoadingState";
 import ErrorState from "../ui/ErrorState";
 import EmptyState from "../ui/EmptyState";
+import { useTranslation } from "react-i18next";
 
 const ProductList = () => {
+  const { t } = useTranslation("products");
   const {
     data: products,
     isError,
@@ -27,9 +29,10 @@ const ProductList = () => {
   if (!products || products.length === 0)
     return (
       <EmptyState
-        text="Try another search or clear your filters."
-        title="No objects match"
-        eyebrow="nothing found"
+        text={t("productList.emptyText")}
+        title={t("productList.emptyTitle")}
+        className="mb-8"
+        eyebrow={t("productList.emptyEyebrow")}
         onClear={clearFilters}
       />
     );

@@ -1,0 +1,29 @@
+{
+  "productLabel": {
+    "eyebrow": "КОЛЛЕКЦИЯ NOIR",
+    "titleLine1": "Найди своё",
+    "titleLine2": "на каждый день.",
+    "description": "Полезные вещи с продуманным дизайном. Откройте всю коллекцию."
+  },
+  "productTool": {
+    "objectsCount": "Предметов: {{count}}",
+    "searchPlaceholder": "Поиск по коллекции",
+    "category": {
+      "all": "Все",
+      "electronics": "Электроника",
+      "living": "Для дома",
+      "accessories": "Аксессуары"
+    },
+    "sort": {
+      "featured": "Рекомендуемые",
+      "priceAsc": "Цена: по возрастанию",
+      "priceDesc": "Цена: по убыванию",
+      "nameAsc": "Название: А–Я"
+    }
+  },
+  "productList": {
+    "emptyEyebrow": "НИЧЕГО НЕ НАЙДЕНО",
+    "emptyTitle": "Подходящих товаров нет",
+    "emptyText": "Попробуйте другой запрос или сбросьте фильтры."
+  }
+}

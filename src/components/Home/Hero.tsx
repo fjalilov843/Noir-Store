@@ -1,17 +1,15 @@
 import { ArrowRight, MoveDownRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useToast } from "../Toast";
 import Btn from "../ui/Btn";
 import LabelRadiusLime from "../ui/LabelRadiusLime";
 
 const Hero = () => {
   const bgGradient = `linear-gradient(
               90deg,
-              rgba(10, 12, 10, 0.9) 0%,
-              rgba(10, 12, 10, 0.54) 48%,
-              rgba(10, 12, 10, 0.08) 100%
+              var(--hero-overlay-1) 0%,
+              var(--hero-overlay-2) 48%,
+              var(--hero-overlay-3) 100%
             ),
-            linear-gradient(0deg, rgba(10, 12, 10, 0.45), transparent 50%),
+            linear-gradient(0deg, var(--hero-overlay-bottom), transparent 50%),
             url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=2000&q=90")
               center 52% / cover`;
   return (

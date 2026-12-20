@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useProduct } from "../hooks/useProducts";
 import { useCart } from "../hooks/useCart";
-import { ArrowLeft, ArrowRight, Check, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import Eyebrow from "../components/ui/Eyebrow";
 import LabelRadiusLime from "../components/ui/LabelRadiusLime";
 import Btn from "../components/ui/Btn";
@@ -10,6 +10,7 @@ import EmptyState from "../components/ui/EmptyState";
 import ErrorState from "../components/ui/ErrorState";
 import LoadingState from "../components/ui/LoadingState";
 import { useToast } from "../hooks/useToast";
+import Accordion from "../components/ui/Accordion";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -18,7 +19,6 @@ const ProductDetails = () => {
   const { addItem } = useCart();
   const toast = useToast();
   const [isSelected, setIsSelected] = useState(false);
-  const [openIds, setOpenIds] = useState<number[]>([]);
 
   const {
     data: product,
@@ -29,7 +29,6 @@ const ProductDetails = () => {
   } = useProduct(productId);
 
   useEffect(() => {
-    setOpenIds([]);
     setIsSelected(false);
   }, [productId]);
 
@@ -64,14 +63,6 @@ const ProductDetails = () => {
       ]
     : [];
 
-  const toggleItem = (id: number) => {
-    setOpenIds((prev) =>
-      prev.includes(id)
-        ? prev.filter((openId) => openId !== id)
-        : [...prev, id],
-    );
-  };
-
   return (
     <section className="bg-panel-dark py-16 sm:py-20 lg:py-24">
       <div className="noir-container">
@@ -83,11 +74,11 @@ const ProductDetails = () => {
         </Link>
 
         {isPending ? (
-          <LoadingState text="Loading products" />
+          <LoadingState text="Loading product" />
         ) : isError ? (
           <ErrorState error={error} onRetry={refetch} />
         ) : !product ? (
-          <EmptyState eyebrow="noting found" title="No objects match" />
+          <EmptyState eyebrow="NOTHING FOUND" title="No objects match" />
         ) : (
           <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <img
@@ -136,61 +127,7 @@ const ProductDetails = () => {
                 {isSelected ? "Added to bag" : "Add to bag"}
               </Btn>
 
-              <div className="mt-10 flex flex-col">
-                <div className="mt-10 flex flex-col">
-                  {items.map((el, index) => {
-                    const isOpen = openIds.includes(el.id);
-                    const isLast = index === items.length - 1;
-
-                    return (
-                      <div
-                        key={el.id}
-                        className={`border-line border-t ${isLast ? "border-b" : ""}`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => toggleItem(el.id)}
-                          aria-expanded={isOpen}
-                          className="text-text-light hover:text-lime ease-smooth text-md flex w-full cursor-pointer items-center justify-between py-4 text-left transition-colors duration-300"
-                        >
-                          <span className="flex items-center gap-4">
-                            <span className="text-muted text-sm">
-                              {String(el.id).padStart(2, "0")}
-                            </span>
-                            {el.title}
-                          </span>
-
-                          <span
-                            className={`ease-smooth transition-transform duration-300 ${
-                              isOpen ? "rotate-180" : "rotate-0"
-                            }`}
-                          >
-                            {isOpen ? (
-                              <Minus size={16} strokeWidth={1.6} />
-                            ) : (
-                              <Plus size={16} strokeWidth={1.6} />
-                            )}
-                          </span>
-                        </button>
-
-                        <div
-                          className={`ease-smooth grid transition-all duration-300 ${
-                            isOpen
-                              ? "grid-rows-[1fr] opacity-100"
-                              : "grid-rows-[0fr] opacity-0"
-                          }`}
-                        >
-                          <div className="overflow-hidden">
-                            <p className="text-muted text-md pb-4 leading-relaxed">
-                              {el.content}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <Accordion items={items} />
             </div>
           </div>
         )}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import Logo from "../components/ui/Logo";
 import { useCart } from "../hooks/useCart";
+import ThemeToggle from "../components/ui/ThemeToggle";
 
 type NavItem = {
   label: string;
@@ -22,9 +23,6 @@ const Header = () => {
     `flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight transition-colors duration-300 ease-smooth ${
       isActive ? "text-lime" : "text-text-light hover:text-white"
     }`;
-
-  const mobileAnchorClass =
-    "flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight text-text-light hover:text-white transition-colors duration-300 ease-smooth";
 
   const navItems: NavItem[] = [
     { to: "/", label: "Home" },
@@ -51,6 +49,7 @@ const Header = () => {
 
         {/* RIGHT ACTIONS */}
         <div className="flex items-center gap-6">
+          <ThemeToggle />
           <NavLink
             to="/login"
             className="text-text ease-smooth hidden font-sans text-lg tracking-normal transition-colors duration-300 hover:text-white lg:block"

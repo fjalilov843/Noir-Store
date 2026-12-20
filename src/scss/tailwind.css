@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 .noir-container {
   @apply mx-auto w-[calc(100%-32px)] sm:w-[calc(100%-48px)] lg:w-[min(1240px,calc(100%-64px))];
 }
-
 
 @theme {
   /* Backgrounds */
@@ -50,6 +51,11 @@
 
   /* Transitions */
   --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --hero-overlay-1: rgba(10, 12, 10, 0.9);
+  --hero-overlay-2: rgba(10, 12, 10, 0.54);
+  --hero-overlay-3: rgba(10, 12, 10, 0.08);
+  --hero-overlay-bottom: rgba(10, 12, 10, 0.45);
 }
 
 @theme {
@@ -95,4 +101,39 @@
   --leading-normal: 1.5;
   --leading-relaxed: 1.8;
   --leading-loose: 1.9;
+}
+
+/* Светлая тема — при .light */
+.light {
+  --color-bg: #f6f5fb;
+  --color-panel: #ffffff;
+  --color-panel-dark: #f1f0f8;
+  --color-panel-light: #faf9ff;
+  --color-surface: #f0eef8;
+  --color-surface-hover: #e7e4f5;
+
+  --color-white: #17152b;
+  --color-text: #17152b;
+  --color-text-light: #2a2740;
+  --color-muted: #6d6a85;
+  --color-muted-dark: #55526b;
+  --color-muted-light: #8a87a3;
+
+  --color-lime: #6c4cf1;
+  --color-lime-hover: #7d5cff;
+  --color-lime-dark: #ffffff;
+
+  --color-line: #e7e5f2;
+  --color-border: #dcd9ec;
+  --color-border-light: #cfcbe4;
+  --color-border-hover: #b8b2d6;
+
+  --color-danger: #e5484d;
+  --color-danger-light: #f06a6e;
+  --color-success: #6c4cf1;
+
+  --hero-overlay-1: rgba(246, 245, 251, 0.85);
+  --hero-overlay-2: rgba(246, 245, 251, 0.55);
+  --hero-overlay-3: rgba(246, 245, 251, 0.12);
+  --hero-overlay-bottom: rgba(246, 245, 251, 0.35);
 }

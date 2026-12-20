@@ -1,13 +1,22 @@
 import ProductLabel from "../components/Products/Label";
 import ProductList from "../components/Products/ListProduct";
-import ProductTool from "../components/Products/ToolBar";
+import ProductTool from "../components/Products/ProductToll";
+import Reveal from "../components/ui/Reveval";
 
 const Products = () => {
   return (
     <div>
-      <ProductLabel />
-      <ProductTool />
-      <ProductList />
+      <Reveal direction="up" distance={20} duration={600}>
+        <ProductLabel />
+      </Reveal>
+
+      <Reveal direction="up" distance={16} delay={80} duration={500}>
+        <ProductTool />
+      </Reveal>
+
+      <Reveal direction="up" distance={20} delay={120} duration={600}>
+        <ProductList />
+      </Reveal>
     </div>
   );
 };

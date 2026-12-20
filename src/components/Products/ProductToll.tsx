@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useFilteredProducts } from "../../hooks/useFilteredProducts";
 
 const fieldBase =
-  "text-muted-light border-line ease-smooth text-md transition-colors duration-300 outline-none";
+  "text-text border-line ease-smooth text-md transition-colors duration-300 outline-none";
 
 const inputClass = `${fieldBase} placeholder:text-muted w-full border-b bg-transparent py-2 pl-6 sm:w-[220px]`;
 

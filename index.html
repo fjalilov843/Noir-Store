@@ -17,6 +17,18 @@
     <meta property="og:url" content="" />
     <meta property="og:site_name" content="" />
 
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        var isDark =
+          t === "dark" ||
+          (!t && matchMedia("(prefers-color-scheme: dark)").matches);
+
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.classList.toggle("light", !isDark);
+      })();
+    </script>
+
     <link rel="icon" type="image/png" href="/favicon.png" />
   </head>
 

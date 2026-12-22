@@ -7,6 +7,7 @@ type ButtonProps = {
   children: ReactNode;
   icon?: ReactNode;
   to?: string;
+  type?: "submit" | "button";
   onClick?: () => void;
   variant?: ButtonVariant;
   className?: string;
@@ -27,6 +28,7 @@ const base =
 const Btn = ({
   children,
   icon,
+  type = "button",
   disabled,
   to,
   onClick,
@@ -46,7 +48,7 @@ const Btn = ({
 
   return (
     <button
-      type="button"
+      type={type}
       disabled={disabled}
       onClick={onClick}
       className={classes}

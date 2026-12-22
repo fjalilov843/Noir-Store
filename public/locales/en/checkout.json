@@ -48,5 +48,19 @@
     "title": "Thank you for your order.",
     "description": "We've received your request and will get in touch shortly. A confirmation has been sent to your email.",
     "cta": "Continue shopping"
+  },
+  "errors": {
+    "fullNameMin": "Enter your name (min 2 characters)",
+    "fullNameMax": "Name is too long",
+    "emailRequired": "Enter your email",
+    "emailInvalid": "Invalid email",
+    "phoneMin": "Phone number is too short",
+    "phoneMax": "Phone number is too long",
+    "phoneInvalid": "Invalid phone number",
+    "cityMin": "Enter your city",
+    "addressMin": "Enter your address (min 5 characters)",
+    "zipMin": "ZIP code is too short",
+    "zipMax": "ZIP code is too long",
+    "countryMin": "Enter your country"
   }
 }

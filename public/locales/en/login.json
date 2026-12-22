@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "THE NOIR WAY OF LIVING",
+    "titleLine1": "Make room for",
+    "titleLine2": "better.",
+    "note": "01 — CONSIDERED LIVING"
+  },
+  "form": {
+    "eyebrow": "WELCOME BACK",
+    "title": "Good to see you.",
+    "description": "Sign in to continue your NOIR experience.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "john@email.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Sign In",
+    "newHere": "New to NOIR?",
+    "createAccount": "Create an account"
+  },
+  "errors": {
+    "emailRequired": "Enter your email",
+    "emailInvalid": "Invalid email",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordMax": "Password is too long"
+  }
+}

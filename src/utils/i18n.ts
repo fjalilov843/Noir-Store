@@ -16,6 +16,7 @@ i18next
       "home",
       "about",
       "cart",
+      "login",
       "checkout",
       "notFoundPage",
       "productDetails",

@@ -23,5 +23,19 @@
     "copyright": "© {{year}} NOIR STUDIO",
     "designedForEveryday": "为日常生活而设计",
     "termsPrivacy": "条款 · 隐私"
+  },
+  "errors": {
+    "fullNameMin": "请输入姓名（至少 2 个字符）",
+    "fullNameMax": "姓名过长",
+    "emailRequired": "请输入邮箱",
+    "emailInvalid": "邮箱格式不正确",
+    "phoneMin": "电话号码过短",
+    "phoneMax": "电话号码过长",
+    "phoneInvalid": "电话号码格式不正确",
+    "cityMin": "请输入城市",
+    "addressMin": "请输入地址（至少 5 个字符）",
+    "zipMin": "邮政编码过短",
+    "zipMax": "邮政编码过长",
+    "countryMin": "请输入国家"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "THE NOIR WAY OF LIVING",
+    "titleLine1": "Make room for",
+    "titleLine2": "better.",
+    "note": "01 — CONSIDERED LIVING"
+  },
+  "form": {
+    "eyebrow": "JOIN THE EDIT",
+    "title": "Create account.",
+    "description": "Create an account to keep your considered finds close.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "confirmLabel": "Confirm password",
+    "confirmPlaceholder": "Repeat your password",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "errors": {
+    "emailRequired": "Enter your email",
+    "emailInvalid": "Invalid email",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordMax": "Password is too long",
+    "confirmRequired": "Confirm your password",
+    "passwordMismatch": "Passwords do not match"
+  }
+}

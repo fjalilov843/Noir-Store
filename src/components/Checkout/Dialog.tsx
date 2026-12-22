@@ -20,7 +20,7 @@ const Dialog = ({ dialog }: DialogProps) => {
     <dialog
       ref={dialog}
       aria-labelledby="dialog-title"
-      className="border-line bg-panel ease-smooth backdrop:bg-bg/80 fixed inset-0 m-auto flex w-[calc(100%-32px)] max-w-[440px] translate-y-1 flex-col items-center justify-center gap-4 border px-6 py-8 text-center text-white opacity-0 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] transition-[opacity,translate,overlay,display] [transition-behavior:allow-discrete] duration-200 backdrop:backdrop-blur-[3px] backdrop:transition-[background,backdrop-filter] backdrop:duration-200 open:translate-y-0 open:opacity-100 sm:px-10 sm:py-12 [&[open]]:starting:translate-y-1 [&[open]]:starting:opacity-0"
+      className="border-line bg-panel ease-smooth backdrop:bg-bg/80 fixed inset-0 m-auto open:flex w-[calc(100%-32px)] max-w-[440px] translate-y-1 flex-col items-center justify-center gap-4 border px-6 py-8 text-center text-white opacity-0 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] transition-[opacity,translate,overlay,display] [transition-behavior:allow-discrete] duration-200 backdrop:backdrop-blur-[3px] backdrop:transition-[background,backdrop-filter] backdrop:duration-200 open:translate-y-0 open:opacity-100 sm:px-10 sm:py-12 [&[open]]:starting:translate-y-1 [&[open]]:starting:opacity-0"
     >
       <button
         type="button"

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://noir.example.com/sitemap.xml 

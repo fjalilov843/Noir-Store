@@ -1,11 +1,12 @@
-import { useRef, useState } from "react";
 import Eyebrow from "../ui/Eyebrow";
-import Field from "./Field";
+import Field from "../ui/Field";
 import { useCart } from "../../hooks/useCart";
 import Btn from "../ui/Btn";
 import { ArrowRight } from "lucide-react";
-import Dialog from "./Dialog";
 import { useTranslation } from "react-i18next";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { checkoutSchema, type CheckoutFormValues } from "./schema";
 
 type DeliveryPageProps = {
   openDialog: () => void;
@@ -13,17 +14,39 @@ type DeliveryPageProps = {
 
 const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
   const { t } = useTranslation("checkout");
-  const [isPayment, setIsPayment] = useState("card");
+  const { items, totalPrice, clear } = useCart();
 
-  const handlePlaceOrder = () => {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<CheckoutFormValues>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      phone: "",
+      city: "",
+      address: "",
+      zip: "",
+      country: "",
+      payment: "card",
+    },
+  });
+
+  const payment = watch("payment");
+
+  const onSubmit = () => {
     clear();
     openDialog();
   };
-  const { items, totalPrice, clear } = useCart();
+
+  const handlePlaceOrder = handleSubmit(onSubmit);
 
   return (
     <div className="flex flex-col justify-between gap-10 py-16 sm:gap-12 sm:py-20 lg:flex-row lg:items-start lg:gap-16 lg:py-24">
-      <div className="flex w-full flex-col gap-10">
+      <form onSubmit={handlePlaceOrder} className="flex w-full flex-col gap-10">
         <div className="border-line border-b pb-10">
           <Eyebrow>{t("deliveryPage.contactEyebrow")}</Eyebrow>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -32,16 +55,30 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
               placeholder={t("deliveryPage.fullNamePlaceholder")}
               label={t("deliveryPage.fullNameLabel")}
               className="sm:col-span-2"
+              {...register("fullName")}
+              error={
+                errors.fullName?.message
+                  ? t(errors.fullName.message)
+                  : undefined
+              }
             />
             <Field
               type="email"
               placeholder={t("deliveryPage.emailPlaceholder")}
               label={t("deliveryPage.emailLabel")}
+              {...register("email")}
+              error={
+                errors.email?.message ? t(errors.email.message) : undefined
+              }
             />
             <Field
-              type="phone"
+              type="tel"
               label={t("deliveryPage.phoneLabel")}
               placeholder={t("deliveryPage.phonePlaceholder")}
+              {...register("phone")}
+              error={
+                errors.phone?.message ? t(errors.phone.message) : undefined
+              }
             />
           </div>
         </div>
@@ -50,26 +87,38 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
           <Eyebrow>{t("deliveryPage.shippingEyebrow")}</Eyebrow>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field
-              type="city"
+              type="text"
               label={t("deliveryPage.cityLabel")}
               placeholder={t("deliveryPage.cityPlaceholder")}
+              {...register("city")}
+              error={errors.city?.message ? t(errors.city.message) : undefined}
             />
             <Field
-              type="address"
+              type="text"
               label={t("deliveryPage.addressLabel")}
               placeholder={t("deliveryPage.addressPlaceholder")}
+              {...register("address")}
+              error={
+                errors.address?.message ? t(errors.address.message) : undefined
+              }
             />
             <Field
-              type="zip"
+              type="text"
               label={t("deliveryPage.zipLabel")}
               placeholder={t("deliveryPage.zipPlaceholder")}
               className="sm:col-span-2"
+              {...register("zip")}
+              error={errors.zip?.message ? t(errors.zip.message) : undefined}
             />
             <Field
-              type="Country"
+              type="text"
               label={t("deliveryPage.countryLabel")}
               placeholder={t("deliveryPage.countryPlaceholder")}
               className="sm:col-span-2"
+              {...register("country")}
+              error={
+                errors.country?.message ? t(errors.country.message) : undefined
+              }
             />
           </div>
         </div>
@@ -79,16 +128,15 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
           <div className="mt-6 flex flex-col gap-4">
             <label
               className={`ease-smooth flex cursor-pointer items-start gap-4 border p-4 transition-colors duration-200 sm:p-5 ${
-                isPayment === "card"
+                payment === "card"
                   ? "border-lime bg-surface-hover"
                   : "border-border hover:border-border-hover"
               }`}
             >
               <input
                 type="radio"
-                name="payment"
-                checked={isPayment === "card"}
-                onChange={() => setIsPayment("card")}
+                value="card"
+                {...register("payment")}
                 className="accent-lime mt-1"
               />
               <div>
@@ -103,16 +151,15 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
 
             <label
               className={`ease-smooth flex cursor-pointer items-start gap-4 border p-4 transition-colors duration-200 sm:p-5 ${
-                isPayment === "cash"
+                payment === "cash"
                   ? "border-lime bg-surface-hover"
                   : "border-border hover:border-border-hover"
               }`}
             >
               <input
                 type="radio"
-                name="payment"
-                checked={isPayment === "cash"}
-                onChange={() => setIsPayment("cash")}
+                value="cash"
+                {...register("payment")}
                 className="accent-lime mt-1"
               />
               <div>
@@ -126,7 +173,10 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
             </label>
           </div>
         </div>
-      </div>
+
+        {/* Кнопка в форме, чтобы Enter отправлял */}
+        <button type="submit" className="hidden" aria-hidden="true" />
+      </form>
 
       <div className="border-line bg-surface-hover mx-auto flex w-full max-w-[380px] flex-col gap-4 border px-6 py-6 sm:px-8 sm:py-8 lg:sticky lg:top-24 lg:mx-0 lg:shrink-0">
         <Eyebrow>{t("deliveryPage.summary.eyebrow")}</Eyebrow>
@@ -184,6 +234,7 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
           className="mt-6 w-full"
           icon={<ArrowRight />}
           onClick={handlePlaceOrder}
+          disabled={isSubmitting}
         >
           {t("deliveryPage.placeOrder")}
         </Btn>

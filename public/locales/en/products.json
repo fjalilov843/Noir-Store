@@ -24,6 +24,12 @@
   "productList": {
     "emptyEyebrow": "nothing found",
     "emptyTitle": "No objects match",
-    "emptyText": "Try another search or clear your filters."
+    "emptyText": "Try another search or clear your filters.",
+    "showing": "Showing",
+    "of": "of",
+    "products": "products",
+    "page": "Page",
+    "previous": "Previous",
+    "next": "Next"
   }
 }

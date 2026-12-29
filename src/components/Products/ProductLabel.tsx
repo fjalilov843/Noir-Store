@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import Eyebrow from "../ui/Eyebrow";
 
 const ProductLabel = () => {
-  const { t, i18n } = useTranslation("products");
+  const { t } = useTranslation("products");
 
   return (
     <div className="noir-container py-16 sm:py-20">
@@ -11,7 +11,7 @@ const ProductLabel = () => {
       <br />
 
       <h2
-        className={`mt-4 mb-2 max-w-[750px] text-[clamp(48px,8vw,100px)] leading-[0.5] font-bold text-white`}
+        className={`mt-4 mb-2 max-w-[750px] text-[clamp(48px,8vw,80px)] leading-[0.2] font-bold text-white`}
       >
         {t("productLabel.titleLine1")}{" "}
         <span className="text-lime leading-normal font-bold">

@@ -39,7 +39,7 @@ const Btn = ({
 
   if (to) {
     return (
-      <Link to={to} className={classes} onClick={onClick}>
+      <Link to={to} className={classes}>
         {children}
         {icon}
       </Link>

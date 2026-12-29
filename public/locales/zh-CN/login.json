@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "NOIR 式生活",
+    "titleLine1": "为更好的生活",
+    "titleLine2": "腾出空间。",
+    "note": "01 — 考究的生活方式"
+  },
+  "form": {
+    "eyebrow": "欢迎回来",
+    "title": "很高兴再次见到你。",
+    "description": "登录以继续体验 NOIR。",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "john@email.com",
+    "passwordLabel": "密码",
+    "passwordPlaceholder": "••••••••",
+    "submit": "登录",
+    "newHere": "初次认识 NOIR？",
+    "createAccount": "创建账户"
+  },
+  "errors": {
+    "emailRequired": "请输入电子邮箱",
+    "emailInvalid": "电子邮箱格式不正确",
+    "passwordMin": "密码至少需要 6 个字符",
+    "passwordMax": "密码过长"
+  }
+}

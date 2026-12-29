@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "ОБРАЗ ЖИЗНИ NOIR",
+    "titleLine1": "Освободите место для",
+    "titleLine2": "лучшего.",
+    "note": "01 — ПРОДУМАННЫЙ ОБРАЗ ЖИЗНИ"
+  },
+  "form": {
+    "eyebrow": "СТАНЬТЕ ЧАСТЬЮ NOIR",
+    "title": "Создайте аккаунт.",
+    "description": "Создайте аккаунт, чтобы сохранять понравившиеся вещи под рукой.",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Не менее 8 символов",
+    "confirmLabel": "Подтвердите пароль",
+    "confirmPlaceholder": "Повторите пароль",
+    "submit": "Создать аккаунт",
+    "haveAccount": "Уже есть аккаунт?",
+    "signIn": "Войти"
+  },
+  "errors": {
+    "emailRequired": "Введите электронную почту",
+    "emailInvalid": "Некорректный адрес электронной почты",
+    "passwordMin": "Пароль должен содержать не менее 8 символов",
+    "passwordMax": "Пароль слишком длинный",
+    "confirmRequired": "Подтвердите пароль",
+    "passwordMismatch": "Пароли не совпадают"
+  }
+}

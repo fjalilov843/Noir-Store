@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "أسلوب حياة NOIR",
+    "titleLine1": "أفسح المجال",
+    "titleLine2": "للأفضل.",
+    "note": "01 — حياة مدروسة"
+  },
+  "form": {
+    "eyebrow": "مرحبًا بعودتك",
+    "title": "يسعدنا رؤيتك مجددًا.",
+    "description": "سجّل الدخول لمواصلة تجربتك مع NOIR.",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "john@email.com",
+    "passwordLabel": "كلمة المرور",
+    "passwordPlaceholder": "••••••••",
+    "submit": "تسجيل الدخول",
+    "newHere": "جديد في NOIR؟",
+    "createAccount": "إنشاء حساب"
+  },
+  "errors": {
+    "emailRequired": "أدخل بريدك الإلكتروني",
+    "emailInvalid": "البريد الإلكتروني غير صالح",
+    "passwordMin": "يجب ألا تقل كلمة المرور عن 6 أحرف",
+    "passwordMax": "كلمة المرور طويلة جدًا"
+  }
+}

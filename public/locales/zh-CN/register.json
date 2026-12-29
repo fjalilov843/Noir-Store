@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "NOIR 式生活",
+    "titleLine1": "为更好的生活",
+    "titleLine2": "腾出空间。",
+    "note": "01 — 考究的生活方式"
+  },
+  "form": {
+    "eyebrow": "加入 NOIR",
+    "title": "创建账户。",
+    "description": "创建账户，随时收藏你钟爱的精选好物。",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "密码",
+    "passwordPlaceholder": "至少 8 个字符",
+    "confirmLabel": "确认密码",
+    "confirmPlaceholder": "再次输入密码",
+    "submit": "创建账户",
+    "haveAccount": "已有账户？",
+    "signIn": "登录"
+  },
+  "errors": {
+    "emailRequired": "请输入电子邮箱",
+    "emailInvalid": "电子邮箱格式不正确",
+    "passwordMin": "密码至少需要 8 个字符",
+    "passwordMax": "密码过长",
+    "confirmRequired": "请确认密码",
+    "passwordMismatch": "两次输入的密码不一致"
+  }
+}

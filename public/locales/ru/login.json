@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "ОБРАЗ ЖИЗНИ NOIR",
+    "titleLine1": "Освободите место для",
+    "titleLine2": "лучшего.",
+    "note": "01 — ПРОДУМАННЫЙ ОБРАЗ ЖИЗНИ"
+  },
+  "form": {
+    "eyebrow": "С ВОЗВРАЩЕНИЕМ",
+    "title": "Рады вас видеть.",
+    "description": "Войдите, чтобы продолжить знакомство с NOIR.",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "john@email.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Войти",
+    "newHere": "Впервые в NOIR?",
+    "createAccount": "Создать аккаунт"
+  },
+  "errors": {
+    "emailRequired": "Введите электронную почту",
+    "emailInvalid": "Некорректный адрес электронной почты",
+    "passwordMin": "Пароль должен содержать не менее 6 символов",
+    "passwordMax": "Пароль слишком длинный"
+  }
+}

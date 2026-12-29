@@ -6,7 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { checkoutSchema, type CheckoutFormValues } from "./schema";
+import {
+  checkoutSchema,
+  EMPTY_CHECKOUT_FORM,
+  type CheckoutFormValues,
+} from "./schema";
 
 type DeliveryPageProps = {
   openDialog: () => void;
@@ -23,16 +27,7 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
-    defaultValues: {
-      fullName: "",
-      email: "",
-      phone: "",
-      city: "",
-      address: "",
-      zip: "",
-      country: "",
-      payment: "card",
-    },
+    defaultValues: EMPTY_CHECKOUT_FORM,
   });
 
   const payment = watch("payment");
@@ -173,9 +168,6 @@ const DeliveryPage = ({ openDialog }: DeliveryPageProps) => {
             </label>
           </div>
         </div>
-
-        {/* Кнопка в форме, чтобы Enter отправлял */}
-        <button type="submit" className="hidden" aria-hidden="true" />
       </form>
 
       <div className="border-line bg-surface-hover mx-auto flex w-full max-w-[380px] flex-col gap-4 border px-6 py-6 sm:px-8 sm:py-8 lg:sticky lg:top-24 lg:mx-0 lg:shrink-0">

@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "ТАРЗИ ЗИНДАГИИ NOIR",
+    "titleLine1": "Барои беҳтаре",
+    "titleLine2": "ҷой боз кунед.",
+    "note": "01 — ТАРЗИ БОАНДЕШАИ ЗИНДАГӢ"
+  },
+  "form": {
+    "eyebrow": "ХУШ ОМАДЕД",
+    "title": "Аз дидани шумо шодем.",
+    "description": "Барои идома додани таҷрибаи NOIR ворид шавед.",
+    "emailLabel": "Почтаи электронӣ",
+    "emailPlaceholder": "john@email.com",
+    "passwordLabel": "Парол",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Ворид шудан",
+    "newHere": "Бори аввал ба NOIR омадед?",
+    "createAccount": "Эҷод кардани ҳисоб"
+  },
+  "errors": {
+    "emailRequired": "Почтаи электронии худро ворид кунед",
+    "emailInvalid": "Суроғаи почтаи электронӣ нодуруст аст",
+    "passwordMin": "Парол бояд камаш 6 аломат дошта бошад",
+    "passwordMax": "Парол хеле дароз аст"
+  }
+}

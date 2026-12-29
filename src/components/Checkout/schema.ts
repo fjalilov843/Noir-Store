@@ -28,4 +28,15 @@ export const checkoutSchema = z.object({
   payment: z.enum(["card", "cash"]),
 });
 
+export const EMPTY_CHECKOUT_FORM: CheckoutFormValues = {
+  fullName: "",
+  email: "",
+  phone: "",
+  city: "",
+  address: "",
+  zip: "",
+  country: "",
+  payment: "card",
+};
+
 export type CheckoutFormValues = z.infer<typeof checkoutSchema>;

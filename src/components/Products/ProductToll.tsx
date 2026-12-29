@@ -11,22 +11,22 @@ const inputClass = `${fieldBase} placeholder:text-muted w-full border-b bg-trans
 const selectClass = `${fieldBase} bg-panel hover:border-border-hover cursor-pointer border px-3 py-2`;
 
 const categorySelect = [
-  { label: "category.all", value: "all" },
-  { label: "category.electronics", value: "electronics" },
-  { label: "category.living", value: "living" },
-  { label: "category.accessories", value: "accessories" },
+  { label: "all", value: "all" },
+  { label: "electronics", value: "electronics" },
+  { label: "living", value: "living" },
+  { label: "accessories", value: "accessories" },
 ];
 
 const infoSelect = [
-  { label: "sort.featured", value: "featured" },
-  { label: "sort.priceAsc", value: "price-asc" },
-  { label: "sort.priceDesc", value: "price-desc" },
-  { label: "sort.nameAsc", value: "name-asc" },
+  { label: "featured", value: "featured" },
+  { label: "priceAsc", value: "price-asc" },
+  { label: "priceDesc", value: "price-desc" },
+  { label: "nameAsc", value: "name-asc" },
 ];
 
 const ProductTool = () => {
   const { t } = useTranslation("products");
-  const { data: products, ...rest } = useFilteredProducts();
+  const { data: products} = useFilteredProducts();
 
   const [searchParams, setSearchParams] = useSearchParams();
 

@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "ТАРЗИ ЗИНДАГИИ NOIR",
+    "titleLine1": "Барои беҳтаре",
+    "titleLine2": "ҷой боз кунед.",
+    "note": "01 — ТАРЗИ БОАНДЕШАИ ЗИНДАГӢ"
+  },
+  "form": {
+    "eyebrow": "БА NOIR ҲАМРОҲ ШАВЕД",
+    "title": "Ҳисоб эҷод кунед.",
+    "description": "Барои нигоҳ доштани ашёи писандидаатон ҳисоб эҷод кунед.",
+    "emailLabel": "Почтаи электронӣ",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Парол",
+    "passwordPlaceholder": "Камаш 8 аломат",
+    "confirmLabel": "Паролро тасдиқ кунед",
+    "confirmPlaceholder": "Паролро такрор кунед",
+    "submit": "Эҷод кардани ҳисоб",
+    "haveAccount": "Аллакай ҳисоб доред?",
+    "signIn": "Ворид шудан"
+  },
+  "errors": {
+    "emailRequired": "Почтаи электронии худро ворид кунед",
+    "emailInvalid": "Суроғаи почтаи электронӣ нодуруст аст",
+    "passwordMin": "Парол бояд камаш 8 аломат дошта бошад",
+    "passwordMax": "Парол хеле дароз аст",
+    "confirmRequired": "Паролро тасдиқ кунед",
+    "passwordMismatch": "Паролҳо мувофиқат намекунанд"
+  }
+}

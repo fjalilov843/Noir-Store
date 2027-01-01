@@ -1,8 +1,10 @@
 import axios from "axios";
-import { baseApi } from "./baseUrl";
+
+const baseURL =
+  import.meta.env.VITE_API_URL || "https://auth-api-tau-neon.vercel.app";
 
 const authApi = axios.create({
-  baseURL: baseApi,
+  baseURL,
 });
 
 export type LoginResponse = {

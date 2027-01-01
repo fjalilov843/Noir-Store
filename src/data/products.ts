@@ -1,12 +1,14 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import type { ProductsType } from "../types/products";
 import { refreshRequest } from "./authApi";
-import { baseApi } from "./baseUrl";
 
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
+const baseURL =
+  import.meta.env.VITE_API_URL || "https://auth-api-tau-neon.vercel.app";
+
 const productsApi = axios.create({
-  baseURL: baseApi,
+  baseURL,
   timeout: 10000,
 });
 

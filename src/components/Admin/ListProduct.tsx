@@ -4,13 +4,16 @@ import { useSearchParams } from "react-router-dom";
 import EmptyState from "../ui/EmptyState";
 import LoadingState from "../ui/LoadingState";
 import ErrorState from "../ui/ErrorState";
-import { Edit, Trash } from "lucide-react";
+import { Check, Edit, Trash, X } from "lucide-react";
 import Pagination from "../ui/Pagination";
 import { usePagination } from "../../hooks/usePagination";
 import { useProductsCrud } from "../../hooks/useProductCrud";
 import ConfirmDialog from "./ConfirmDialog";
 import { toFormValues } from "../../schema/productSchema";
 import ProductForm from "./Form";
+import { useEffect, useRef, useState } from "react";
+
+type Feedback = { kind: "success" | "error"; key: string } | null;
 
 const ListProduct = () => {
   const { t } = useTranslation("admin");
@@ -42,13 +45,32 @@ const ListProduct = () => {
     showingFrom,
     showingTo,
     goToPage,
-  } = usePagination({ items: products, perPage: 8 });
+  } = usePagination({ items: products, perPage: 10 });
 
   const crud = useProductsCrud();
 
+  const [feedback, setFeedback] = useState<Feedback>(null);
+  const feedbackTimer = useRef<number | null>(null);
+
+  const showFeedback = (kind: "success" | "error", key: string) => {
+    if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
+    setFeedback({ kind, key });
+    feedbackTimer.current = window.setTimeout(() => setFeedback(null), 30000);
+  };
+
+  const closeFeedback = () => {
+    if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
+    setFeedback(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
+    };
+  }, []);
+
   if (isPending) return <LoadingState />;
-  if (isError)
-    return <ErrorState error={error} onRetry={refetch} />;
+  if (isError) return <ErrorState error={error} onRetry={refetch} />;
 
   if (!products || products.length === 0)
     return (
@@ -74,6 +96,37 @@ const ListProduct = () => {
           </span>
         ))}
       </div>
+
+      {feedback && (
+        <div
+          role="status"
+          className={`my-[clamp(10px,1.4vw,16px)] flex items-center justify-between gap-4 border px-4 py-3 sm:px-5 ${
+            feedback.kind === "success"
+              ? "border-lime/40 bg-lime/10 text-lime"
+              : "border-danger/40 bg-danger/10 text-danger"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            {feedback.kind === "success" ? (
+              <Check size={16} strokeWidth={1.8} />
+            ) : (
+              <X size={16} strokeWidth={1.8} />
+            )}
+            <p className="text-md font-sans tracking-normal">
+              {t(feedback.key, { defaultValue: feedback.key })}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={closeFeedback}
+            aria-label={t("list.close", { defaultValue: "Close" })}
+            className="ease-smooth cursor-pointer opacity-70 transition-opacity duration-300 hover:opacity-100"
+          >
+            <X size={16} strokeWidth={1.8} />
+          </button>
+        </div>
+      )}
 
       {/* ROWS */}
       <div className="flex flex-col">
@@ -152,7 +205,13 @@ const ListProduct = () => {
               : toFormValues(crud.formTarget)
           }
           onClose={crud.closeForm}
-          onSubmit={crud.submitForm}
+          onSubmit={(values) => {
+            crud.submitForm(values);
+            showFeedback(
+              "success",
+              crud.formTarget === "add" ? "notify.added" : "notify.updated",
+            );
+          }}
           isPending={crud.isFormPending}
           serverError={crud.formError}
         />
@@ -160,12 +219,15 @@ const ListProduct = () => {
 
       {crud.deleteTarget && (
         <ConfirmDialog
-          onConfirm={crud.confirmDelete}
+          onConfirm={() => {
+            crud.confirmDelete();
+            showFeedback("success", "notify.deleted");
+          }}
           error={crud.deleteError?.key}
           onCancel={crud.closeDelete}
-          cancelLabel="Keep product"
+          cancelLabel={t("delete.cancel")}
           isPending={crud.isDeletePending}
-          confirmLabel="Delete product"
+          confirmLabel={t("delete.confirm")}
         >
           {t("delete.info")}
         </ConfirmDialog>

@@ -8,7 +8,7 @@ import { Plus } from "lucide-react";
 
 const LabelAdmin = () => {
   const crud = useProductsCrud();
-  const { t } = useTranslation("label");
+  const { t } = useTranslation("admin");
 
   return (
     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -17,7 +17,7 @@ const LabelAdmin = () => {
           {t("label.eyebrow", { defaultValue: "NOIR / CONTROL ROOM" })}
         </Eyebrow>
 
-        <h3 className="font-heading mt-4 leading-heading text-[clamp(48px,7vw,76px)] font-bold tracking-tight">
+        <h3 className="font-heading leading-heading mt-4 text-[clamp(48px,7vw,76px)] font-bold tracking-tight">
           {t("label.dashboard", { defaultValue: "Dashboard" })}
           <span className="text-lime">.</span>
         </h3>

@@ -42,6 +42,17 @@
     "placeShipping": "例如：2–4 天内免费配送",
     "placeDetails": "材质、尺寸、保养说明..."
   },
+  "label": {
+    "eyebrow": "NOIR / 控制室",
+    "dashboard": "仪表盘",
+    "subtitle": "管理你的收藏并保持井然有序。",
+    "add": "添加"
+  },
+  "notify": {
+    "added": "商品已添加",
+    "updated": "商品已更新",
+    "deleted": "商品已删除"
+  },
   "errors": {
     "nameMin": "名称至少需要 2 个字符",
     "nameMax": "名称最多不能超过 100 个字符",
@@ -75,11 +86,14 @@
     "product": "商品",
     "category": "分类",
     "price": "价格",
+    "close": "关闭",
     "actions": "操作"
   },
   "delete": {
     "title": "确定要删除此商品吗？",
     "eyebrow": "确定吗？",
-    "info": "此商品将被永久删除，且无法恢复。"
+    "info": "此商品将被永久删除，且无法恢复。",
+    "cancel": "保留商品",
+    "confirm": "删除商品"
   }
 }

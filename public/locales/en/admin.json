@@ -10,6 +10,12 @@
     "unavailable": "API unavailable",
     "retry": "Retry"
   },
+  "label": {
+    "eyebrow": "NOIR / CONTROL ROOM",
+    "dashboard": "Dashboard",
+    "subtitle": "Manage your collection and keep things in order.",
+    "add": "Add"
+  },
   "info": {
     "totalProducts": "Total products",
     "totalProductsHint": "In this catalog",
@@ -75,11 +81,19 @@
     "product": "Product",
     "category": "Category",
     "price": "Price",
-    "actions": "Actions"
+    "actions": "Actions",
+    "close": "Close"
   },
   "delete": {
     "title": "Remove this object?",
     "eyebrow": "are you sure?",
-    "info": "This product will be permanently deleted and cannot be recovered."
+    "info": "This product will be permanently deleted and cannot be recovered.",
+    "cancel": "Keep product",
+    "confirm": "Delete product"
+  },
+  "notify": {
+    "added": "Product added",
+    "updated": "Product updated",
+    "deleted": "Product deleted"
   }
 }

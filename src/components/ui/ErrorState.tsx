@@ -3,13 +3,12 @@ import Btn from "./Btn";
 import { useTranslation } from "react-i18next";
 
 type ErrorProps = {
-  text?: string;
   title?: string;
   onRetry?: () => void;
   error?: unknown;
 };
 
-const ErrorState = ({ error, onRetry, text, title }: ErrorProps) => {
+const ErrorState = ({ error, onRetry, title }: ErrorProps) => {
   const { t } = useTranslation("ui");
   const { t: tCommon } = useTranslation();
   const appError = toAppError(error);

@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import Btn from "../ui/Btn";
 
 type Props = {
-  title?: string;
   children?: React.ReactNode;
   onConfirm: () => void;
   onCancel: () => void;
@@ -16,7 +15,6 @@ type Props = {
 };
 
 const ConfirmDialog = ({
-  title,
   children,
   onConfirm,
   onCancel,
@@ -46,7 +44,7 @@ const ConfirmDialog = ({
       onCancel={(e) => isPending && e.preventDefault()}
       onClose={onCancel}
       aria-labelledby={titleId}
-      className="bg-panel-light border-border-hover m-auto w-[calc(100%-32px)] max-w-[420px] overflow-hidden border p-0 opacity-0 transition-all transition-discrete duration-200 ease-out backdrop:bg-black/50 open:opacity-100 starting:open:opacity-0"
+      className="bg-panel-light border-border-hover m-auto w-[calc(100%-32px)] max-w-[430px] overflow-hidden border p-0 opacity-0 transition-all transition-discrete duration-200 ease-out backdrop:bg-black/50 open:opacity-100 starting:open:opacity-0"
     >
       <div className="flex flex-col gap-[clamp(12px,1.6vw,18px)] p-[clamp(20px,3vw,28px)]">
         <div className="flex items-start justify-between gap-4">
@@ -54,7 +52,7 @@ const ConfirmDialog = ({
             <Eyebrow>{t("delete.eyebrow")}</Eyebrow>
             <h2
               id={titleId}
-              className="font-heading leading-heading mt-1.5 text-[clamp(22px,2.8vw,32px)] font-bold tracking-tight break-words text-white"
+              className="font-heading leading-heading mt-1.5 text-[clamp(22px,2.8vw,32px)] font-bold tracking-normal break-words text-white"
             >
               {t("delete.title")}
             </h2>
@@ -72,7 +70,9 @@ const ConfirmDialog = ({
         </div>
 
         {children && (
-          <div className="text-muted-light font-sans text-base">{children}</div>
+          <div className="text-muted-light font-sans text-base tracking-[0.05em]">
+            {children}
+          </div>
         )}
 
         {error && (

@@ -16,7 +16,6 @@ import { toAppError } from "./utils/appError.ts";
 import i18next from "./utils/i18n.ts";
 import { Provider } from "react-redux";
 import { store } from "./redux/store.ts";
-import { CartProvider } from "./context/CartProvider.tsx";
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({

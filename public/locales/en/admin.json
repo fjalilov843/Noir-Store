@@ -79,6 +79,7 @@
   },
   "delete": {
     "title": "Remove this object?",
-    "eyebrow": "are you sure?"
+    "eyebrow": "are you sure?",
+    "info": "This product will be permanently deleted and cannot be recovered."
   }
 }

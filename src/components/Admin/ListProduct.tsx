@@ -11,7 +11,6 @@ import { useProductsCrud } from "../../hooks/useProductCrud";
 import ConfirmDialog from "./ConfirmDialog";
 import { toFormValues } from "../../schema/productSchema";
 import ProductForm from "./Form";
-import { toAppError } from "../../utils/appError";
 
 const ListProduct = () => {
   const { t } = useTranslation("admin");
@@ -168,8 +167,7 @@ const ListProduct = () => {
           isPending={crud.isDeletePending}
           confirmLabel="Delete product"
         >
-          This removes it from the current demo view. No server data will be
-          affected.
+          {t("delete.info")}
         </ConfirmDialog>
       )}
     </div>

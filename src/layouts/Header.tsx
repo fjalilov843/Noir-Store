@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import { useAppDispatch, useAppSelector } from "../redux/hooks";
 import { decodeToken } from "../utils/decodeToken";
 import { logout } from "../redux/authSlice";
-import Btn from "../components/ui/Btn";
 import { useToast } from "../hooks/useToast";
 
 type NavItem = {

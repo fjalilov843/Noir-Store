@@ -7,7 +7,6 @@ import EmptyState from "../ui/EmptyState";
 import { useTranslation } from "react-i18next";
 import Pagination from "../ui/Pagination";
 import { usePagination } from "../../hooks/usePagination";
-import { toAppError } from "../../utils/appError";
 
 const ProductList = () => {
   const { t } = useTranslation("products");

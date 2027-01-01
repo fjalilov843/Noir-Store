@@ -1,39 +1,60 @@
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { LogOut, Menu, ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Logo from "../components/ui/Logo";
 import { useCart } from "../hooks/useCart";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import SelectLanguages from "../components/ui/SelectLanguages";
 import { useTranslation } from "react-i18next";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+import { decodeToken } from "../utils/decodeToken";
+import { logout } from "../redux/authSlice";
+import Btn from "../components/ui/Btn";
+import { useToast } from "../hooks/useToast";
 
 type NavItem = {
   labelKey: string;
   to: string;
 };
 
-const navItems: NavItem[] = [
+const baseNavItems: NavItem[] = [
   { to: "/", labelKey: "nav.home" },
   { to: "/products", labelKey: "nav.shopAll" },
   { to: "/about", labelKey: "nav.about" },
-  { to: "/admin", labelKey: "nav.admin" },
 ];
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `font-sans text-md tracking-normal transition-colors duration-300 ease-smooth ${
+    isActive ? "text-lime" : "text-text hover:text-white"
+  }`;
+
+const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight transition-colors duration-300 ease-smooth ${
+    isActive ? "text-lime" : "text-text-light hover:text-white"
+  }`;
 
 const Header = () => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const { totalCount } = useCart();
+  const toast = useToast();
 
-  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-sans text-md tracking-normal transition-colors duration-300 ease-smooth ${
-      isActive ? "text-lime" : "text-text hover:text-white"
-    }`;
+  const token = useAppSelector((s) => s.auth.token);
+  const payload = decodeToken(token);
+  const isAdmin = payload?.role === "admin";
+  const isAuth = Boolean(payload);
 
-  const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center justify-between border-b border-line py-4 font-sans text-2xl tracking-tight transition-colors duration-300 ease-smooth ${
-      isActive ? "text-lime" : "text-text-light hover:text-white"
-    }`;
+  const navItems: NavItem[] = isAdmin
+    ? [...baseNavItems, { to: "/admin", labelKey: "nav.admin" }]
+    : baseNavItems;
 
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    toast.info(t("auth.loggedOut"));
+    dispatch(logout());
+    navigate("/login");
+  };
   return (
     <header className="bg-panel-dark border-line border-b">
       <div className="noir-container flex h-[82px] items-center justify-between">
@@ -51,15 +72,25 @@ const Header = () => {
 
         {/* RIGHT ACTIONS */}
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
-          {" "}
           <ThemeToggle />
           <SelectLanguages />
-          <NavLink
-            to="/login"
-            className="text-text ease-smooth hidden font-sans text-lg tracking-normal transition-colors duration-300 hover:text-white lg:block"
-          >
-            {t("nav.signIn")}
-          </NavLink>
+          {isAuth ? (
+            <button
+              onClick={handleLogout}
+              type="button"
+              className="text-text ease-smooth focus-visible:outline-lime hidden cursor-pointer items-center gap-2 font-sans text-lg tracking-normal transition-colors duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex"
+            >
+              {t("nav.logout")}
+              <LogOut className="size-4" />
+            </button>
+          ) : (
+            <NavLink
+              to="/login"
+              className="text-text ease-smooth hidden font-sans text-lg tracking-normal transition-colors duration-300 hover:text-white lg:block"
+            >
+              {t("nav.signIn")}
+            </NavLink>
+          )}
           <NavLink
             to="/cart"
             type="button"

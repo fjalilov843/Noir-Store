@@ -5,6 +5,7 @@
     "about": "About",
     "admin": "Admin",
     "signIn": "Sign in",
+    "logout": "Logout",
     "openCart": "Open cart",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -34,11 +35,11 @@
     "notFound": "Not found",
     "methodNotAllowed": "Method not allowed",
     "conflict": "Conflict",
-    "validation": "Please check the form fields",
+    "validation": "Plea,se check the form fields",
     "rateLimit": "Too many requests",
     "server": "Server error",
     "unknown": "Something went wrong",
-
+    "noAccess": "Please sign in to your account",
     "INVALID_CREDENTIALS": "Invalid email or password",
     "EMAIL_TAKEN": "Email is already taken",
     "UNAUTHORIZED": "Not authorized",
@@ -48,5 +49,6 @@
     "METHOD_NOT_ALLOWED": "Method not allowed",
     "FORBIDDEN": "Access denied",
     "NOT_FOUND": "Not found"
-  }
+  },
+  "auth": { "loggedOut": "Logged out" }
 }

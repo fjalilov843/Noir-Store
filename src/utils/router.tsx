@@ -10,6 +10,8 @@ import Register from "../pages/Register";
 import About from "../pages/About";
 import Checkout from "../pages/Checkout";
 import NotFoundPage from "../pages/NotFoundPage";
+import AdminRoute from "../components/AdminRoute";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +31,10 @@ export const router = createBrowserRouter([
         element: <ProductDetails />,
       },
       {
+        path: "about",
+        element: <About />,
+      },
+      {
         path: "login",
         element: <Login />,
       },
@@ -37,24 +43,29 @@ export const router = createBrowserRouter([
         element: <Register />,
       },
       {
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "cart",
+            element: <Cart />,
+          },
+          {
+            path: "checkout",
+            element: <Checkout />,
+          },
+        ],
+      },
+      {
         path: "admin",
-        element: <Admin />,
-      },
-      {
-        path: "cart",
-        element: <Cart />,
-      },
-      {
-        path: "about",
-        element: <About />,
+        element: (
+          <AdminRoute>
+            <Admin />
+          </AdminRoute>
+        ),
       },
       {
         path: "*",
         element: <NotFoundPage />,
-      },
-      {
-        path: "checkout",
-        element: <Checkout />,
       },
     ],
   },

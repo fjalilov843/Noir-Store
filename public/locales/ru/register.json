@@ -17,11 +17,16 @@
     "confirmPlaceholder": "Повторите пароль",
     "submit": "Создать аккаунт",
     "haveAccount": "Уже есть аккаунт?",
-    "signIn": "Войти"
+    "signIn": "Войти",
+    "nameLabel": "Имя",
+    "namePlaceholder": "Ваше имя",
+    "loading": "Создание аккаунта..."
   },
   "errors": {
     "emailRequired": "Введите электронную почту",
     "emailInvalid": "Некорректный адрес электронной почты",
+    "nameRequired": "Введите имя",
+    "nameMax": "Имя слишком длинное",
     "passwordMin": "Пароль должен содержать не менее 8 символов",
     "passwordMax": "Пароль слишком длинный",
     "confirmRequired": "Подтвердите пароль",

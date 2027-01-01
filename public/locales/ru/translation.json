@@ -23,5 +23,30 @@
     "copyright": "© {{year}} NOIR STUDIO",
     "designedForEveryday": "СОЗДАНО ДЛЯ КАЖДОГО ДНЯ",
     "termsPrivacy": "УСЛОВИЯ · КОНФИДЕНЦИАЛЬНОСТЬ"
+  },
+  "errors": {
+    "network": "Нет подключения",
+    "timeout": "Время ожидания истекло",
+    "canceled": "Запрос отменён",
+    "badRequest": "Некорректный запрос",
+    "unauthorized": "Не авторизовано",
+    "forbidden": "Доступ запрещён",
+    "notFound": "Не найдено",
+    "methodNotAllowed": "Метод не разрешён",
+    "conflict": "Конфликт",
+    "validation": "Проверьте поля формы",
+    "rateLimit": "Слишком много запросов",
+    "server": "Ошибка сервера",
+    "unknown": "Что-то пошло не так",
+
+    "INVALID_CREDENTIALS": "Неверный адрес электронной почты или пароль",
+    "EMAIL_TAKEN": "Этот адрес электронной почты уже занят",
+    "UNAUTHORIZED": "Не авторизовано",
+    "INVALID_TOKEN": "Недействительный токен",
+    "DB_ERROR": "Ошибка базы данных",
+    "VALIDATION_FAILED": "Не удалось проверить данные",
+    "METHOD_NOT_ALLOWED": "Метод не разрешён",
+    "FORBIDDEN": "Доступ запрещён",
+    "NOT_FOUND": "Не найдено"
   }
 }

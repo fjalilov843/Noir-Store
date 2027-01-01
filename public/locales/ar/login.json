@@ -13,6 +13,7 @@
     "emailPlaceholder": "john@email.com",
     "passwordLabel": "كلمة المرور",
     "passwordPlaceholder": "••••••••",
+    "loading": "جارٍ تسجيل الدخول...",
     "submit": "تسجيل الدخول",
     "newHere": "جديد في NOIR؟",
     "createAccount": "إنشاء حساب"

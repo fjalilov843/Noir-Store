@@ -17,11 +17,16 @@
     "confirmPlaceholder": "أعد إدخال كلمة المرور",
     "submit": "إنشاء حساب",
     "haveAccount": "لديك حساب بالفعل؟",
-    "signIn": "تسجيل الدخول"
+    "signIn": "تسجيل الدخول",
+    "nameLabel": "الاسم",
+    "namePlaceholder": "اسمك",
+    "loading": "جارٍ إنشاء الحساب..."
   },
   "errors": {
     "emailRequired": "أدخل بريدك الإلكتروني",
     "emailInvalid": "البريد الإلكتروني غير صالح",
+    "nameRequired": "أدخل اسمك",
+    "nameMax": "الاسم طويل جدًا",
     "passwordMin": "يجب ألا تقل كلمة المرور عن 8 أحرف",
     "passwordMax": "كلمة المرور طويلة جدًا",
     "confirmRequired": "يرجى تأكيد كلمة المرور",

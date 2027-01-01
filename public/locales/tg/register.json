@@ -12,6 +12,9 @@
     "emailLabel": "Почтаи электронӣ",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "Парол",
+    "nameLabel": "Ном",
+    "namePlaceholder": "Номи шумо",
+    "loading": "Ҳисоб эҷод шуда истодааст...",
     "passwordPlaceholder": "Камаш 8 аломат",
     "confirmLabel": "Паролро тасдиқ кунед",
     "confirmPlaceholder": "Паролро такрор кунед",
@@ -21,6 +24,8 @@
   },
   "errors": {
     "emailRequired": "Почтаи электронии худро ворид кунед",
+    "nameRequired": "Номи худро ворид кунед",
+    "nameMax": "Ном хеле дароз аст",
     "emailInvalid": "Суроғаи почтаи электронӣ нодуруст аст",
     "passwordMin": "Парол бояд камаш 8 аломат дошта бошад",
     "passwordMax": "Парол хеле дароз аст",

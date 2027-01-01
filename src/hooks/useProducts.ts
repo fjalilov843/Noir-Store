@@ -6,7 +6,7 @@ import {
   editProduct,
   getProduct,
   getProducts,
-} from "../api/products";
+} from "../data/products";
 import type { ProductsType } from "../types/products";
 
 export const useProducts = () => {

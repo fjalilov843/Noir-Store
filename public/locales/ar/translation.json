@@ -23,5 +23,30 @@
     "copyright": "© {{year}} NOIR STUDIO",
     "designedForEveryday": "مصممة لكل يوم",
     "termsPrivacy": "الشروط · الخصوصية"
+  },
+   "errors": {
+    "network": "لا يوجد اتصال",
+    "timeout": "انتهت مهلة الطلب",
+    "canceled": "تم إلغاء الطلب",
+    "badRequest": "طلب غير صالح",
+    "unauthorized": "غير مصرح",
+    "forbidden": "الوصول مرفوض",
+    "notFound": "غير موجود",
+    "methodNotAllowed": "هذه الطريقة غير مسموح بها",
+    "conflict": "تعارض",
+    "validation": "يرجى التحقق من حقول النموذج",
+    "rateLimit": "عدد الطلبات كبير جدًا",
+    "server": "خطأ في الخادم",
+    "unknown": "حدث خطأ ما",
+
+    "INVALID_CREDENTIALS": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "EMAIL_TAKEN": "هذا البريد الإلكتروني مستخدم بالفعل",
+    "UNAUTHORIZED": "غير مصرح",
+    "INVALID_TOKEN": "رمز غير صالح",
+    "DB_ERROR": "خطأ في قاعدة البيانات",
+    "VALIDATION_FAILED": "فشل التحقق من البيانات",
+    "METHOD_NOT_ALLOWED": "هذه الطريقة غير مسموح بها",
+    "FORBIDDEN": "الوصول مرفوض",
+    "NOT_FOUND": "غير موجود"
   }
 }

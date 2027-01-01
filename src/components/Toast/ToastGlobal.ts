@@ -1,4 +1,4 @@
-import type { ToastItem, ToastType } from "../../types/type";
+import type { ToastItem, ToastType } from "../../types/toastType";
 
 type AddToast = (
   type: ToastType,

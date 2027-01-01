@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import type { ToastItem, ToastType } from "../types/type";
+import type { ToastItem, ToastType } from "../types/toastType";
 import { ToastContext } from "./ToastContext";
 import { handleAddToast } from "../components/Toast/ToastGlobal";
 

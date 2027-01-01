@@ -1,12 +1,14 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import Btn from "../components/ui/Btn";
 import Eyebrow from "../components/ui/Eyebrow";
 import Field from "../components/ui/Field";
-import { loginSchema, type LoginFormValues } from "../auth/schema";
+import { loginSchema, type LoginFormValues } from "../schema/auth";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+import { loginUser } from "../redux/authSlice";
 
 const bgGradient = `linear-gradient(90deg, var(--hero-overlay-1) 0%, var(--hero-overlay-2) 48%, var(--hero-overlay-3) 100%),
   linear-gradient(0deg, var(--hero-overlay-bottom), transparent 50%),
@@ -14,6 +16,10 @@ const bgGradient = `linear-gradient(90deg, var(--hero-overlay-1) 0%, var(--hero-
 
 const LoginHero = () => {
   const { t } = useTranslation("login");
+  const { t: tCommon } = useTranslation();
+  const dispatch = useAppDispatch();
+  const { error, loading } = useAppSelector((s) => s.auth);
+  const navigate = useNavigate();
 
   const {
     register,
@@ -27,8 +33,14 @@ const LoginHero = () => {
     },
   });
 
-  const onSubmit = (data: LoginFormValues) => {
-    console.log("login", data);
+  const onSubmit = async (data: LoginFormValues) => {
+    const result = await dispatch(
+      loginUser({ email: data.email, password: data.password }),
+    );
+
+    if (loginUser.fulfilled.match(result)) {
+      navigate("/");
+    }
   };
 
   return (
@@ -77,13 +89,28 @@ const LoginHero = () => {
                   : undefined
               }
             />
+            {error && (
+              <p
+                role="alert"
+                className="text-danger border-danger/40 bg-danger/5 ease-smooth flex items-start gap-2 border px-4 py-3 text-sm transition-colors duration-200"
+              >
+                <span className="mt-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+                <span>{tCommon(error.key)}</span>
+              </p>
+            )}
             <Btn
               variant="lime"
               type="submit"
-              icon={<ArrowRight />}
-              disabled={isSubmitting}
+              icon={
+                isSubmitting || loading ? (
+                  <Loader2 className="animate-spin" />
+                ) : (
+                  <ArrowRight />
+                )
+              }
+              disabled={isSubmitting || loading}
             >
-              {t("form.submit")}
+              {isSubmitting || loading ? t("form.loading") : t("form.submit")}
             </Btn>
           </form>
 

@@ -25,17 +25,28 @@
     "termsPrivacy": "条款 · 隐私"
   },
   "errors": {
-    "fullNameMin": "请输入姓名（至少 2 个字符）",
-    "fullNameMax": "姓名过长",
-    "emailRequired": "请输入邮箱",
-    "emailInvalid": "邮箱格式不正确",
-    "phoneMin": "电话号码过短",
-    "phoneMax": "电话号码过长",
-    "phoneInvalid": "电话号码格式不正确",
-    "cityMin": "请输入城市",
-    "addressMin": "请输入地址（至少 5 个字符）",
-    "zipMin": "邮政编码过短",
-    "zipMax": "邮政编码过长",
-    "countryMin": "请输入国家"
+    "network": "网络连接失败",
+    "timeout": "请求超时",
+    "canceled": "请求已取消",
+    "badRequest": "请求无效",
+    "unauthorized": "未通过身份验证",
+    "forbidden": "访问被拒绝",
+    "notFound": "未找到",
+    "methodNotAllowed": "不允许使用此方法",
+    "conflict": "发生冲突",
+    "validation": "请检查表单字段",
+    "rateLimit": "请求过于频繁",
+    "server": "服务器错误",
+    "unknown": "出了点问题",
+
+    "INVALID_CREDENTIALS": "邮箱或密码错误",
+    "EMAIL_TAKEN": "该邮箱已被使用",
+    "UNAUTHORIZED": "未通过身份验证",
+    "INVALID_TOKEN": "令牌无效",
+    "DB_ERROR": "数据库错误",
+    "VALIDATION_FAILED": "数据验证失败",
+    "METHOD_NOT_ALLOWED": "不允许使用此方法",
+    "FORBIDDEN": "访问被拒绝",
+    "NOT_FOUND": "未找到"
   }
 }

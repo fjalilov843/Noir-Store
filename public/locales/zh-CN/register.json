@@ -17,7 +17,10 @@
     "confirmPlaceholder": "再次输入密码",
     "submit": "创建账户",
     "haveAccount": "已有账户？",
-    "signIn": "登录"
+    "signIn": "登录",
+    "nameLabel": "姓名",
+    "namePlaceholder": "请输入姓名",
+    "loading": "正在创建账户..."
   },
   "errors": {
     "emailRequired": "请输入电子邮箱",
@@ -25,6 +28,8 @@
     "passwordMin": "密码至少需要 8 个字符",
     "passwordMax": "密码过长",
     "confirmRequired": "请确认密码",
+    "nameRequired": "请输入姓名",
+    "nameMax": "姓名过长",
     "passwordMismatch": "两次输入的密码不一致"
   }
 }

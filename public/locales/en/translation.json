@@ -23,5 +23,30 @@
     "copyright": "© {{year}} NOIR STUDIO",
     "designedForEveryday": "DESIGNED FOR EVERYDAY",
     "termsPrivacy": "TERMS · PRIVACY"
+  },
+  "errors": {
+    "network": "No connection",
+    "timeout": "Request timed out",
+    "canceled": "Request canceled",
+    "badRequest": "Bad request",
+    "unauthorized": "Not authorized",
+    "forbidden": "Access denied",
+    "notFound": "Not found",
+    "methodNotAllowed": "Method not allowed",
+    "conflict": "Conflict",
+    "validation": "Please check the form fields",
+    "rateLimit": "Too many requests",
+    "server": "Server error",
+    "unknown": "Something went wrong",
+
+    "INVALID_CREDENTIALS": "Invalid email or password",
+    "EMAIL_TAKEN": "Email is already taken",
+    "UNAUTHORIZED": "Not authorized",
+    "INVALID_TOKEN": "Invalid token",
+    "DB_ERROR": "Database error",
+    "VALIDATION_FAILED": "Validation failed",
+    "METHOD_NOT_ALLOWED": "Method not allowed",
+    "FORBIDDEN": "Access denied",
+    "NOT_FOUND": "Not found"
   }
 }

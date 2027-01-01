@@ -17,12 +17,18 @@
     "confirmPlaceholder": "Repeat your password",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "loading": "Creating account..."
   },
   "errors": {
     "emailRequired": "Enter your email",
     "emailInvalid": "Invalid email",
+    "nameRequired": "Enter your name",
+    "nameMax": "Name is too long",
     "passwordMin": "Password must be at least 8 characters",
+    
     "passwordMax": "Password is too long",
     "confirmRequired": "Confirm your password",
     "passwordMismatch": "Passwords do not match"

@@ -132,8 +132,8 @@
   --color-danger-light: #f06a6e;
   --color-success: #6c4cf1;
 
-  --hero-overlay-1: rgba(246, 245, 251, 0.85);
-  --hero-overlay-2: rgba(246, 245, 251, 0.55);
-  --hero-overlay-3: rgba(246, 245, 251, 0.12);
-  --hero-overlay-bottom: rgba(246, 245, 251, 0.35);
+   --hero-overlay-1: transparent;
+  --hero-overlay-2: transparent;
+  --hero-overlay-3: transparent;
+  --hero-overlay-bottom: transparent;
 }

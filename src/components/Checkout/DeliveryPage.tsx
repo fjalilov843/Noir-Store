@@ -10,7 +10,7 @@ import {
   checkoutSchema,
   EMPTY_CHECKOUT_FORM,
   type CheckoutFormValues,
-} from "./schema";
+} from "../../schema/checkoutSchema";
 
 type DeliveryPageProps = {
   openDialog: () => void;

@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { ToastItem, ToastType } from "../types/type";
+import type { ToastItem, ToastType } from "../types/toastType";
 
 export type ToastContextType = {
   toasts: ToastItem[];

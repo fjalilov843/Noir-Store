@@ -15,6 +15,7 @@
     "passwordPlaceholder": "••••••••",
     "submit": "登录",
     "newHere": "初次认识 NOIR？",
+    "loading": "登录中...",
     "createAccount": "创建账户"
   },
   "errors": {

@@ -16,6 +16,11 @@ export type LoginFormValues = z.infer<typeof loginSchema>;
 
 export const registerSchema = z
   .object({
+    name: z
+      .string()
+      .trim()
+      .min(1, "errors.nameRequired")
+      .max(50, "errors.nameMax"),
     email: z
       .string()
       .trim()

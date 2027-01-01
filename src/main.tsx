@@ -10,43 +10,59 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
+import axios from "axios";
 import { toast } from "./components/Toast/ToastGlobal.ts";
-
-const getErrorMessage: Record<string, string> = {
-  products: "Couldn't load products. Check your connection and try again.",
-  product:
-    "Couldn't load product details. Check your connection and try again.",
-};
+import { toAppError } from "./utils/appError.ts";
+import i18next from "./utils/i18n.ts";
+import { Provider } from "react-redux";
+import { store } from "./redux/store.ts";
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: (error, query) => {
       if (query.state.data !== undefined) return;
-
-      const key = String(query.queryKey[0]);
-      const known = getErrorMessage[key];
-
-      const message = known
-        ? known
-        : error instanceof Error && error.message
-          ? error.message
-          : "Something went wrong. Check your connection and try again.";
-
-      toast.error(message);
+      const e = toAppError(error);
+      toast.error(i18next.t(e.key));
     },
   }),
 
   mutationCache: new MutationCache({
-    onError: () => {
-      toast.error("Action failed. Check your connection and try again.");
+    onError: (error) => {
+      const e = toAppError(error);
+      toast.error(i18next.t(e.key));
     },
   }),
+
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000,
+      gcTime: 30 * 60 * 1000,
+
+      retry: (failureCount, error) => {
+        if (!axios.isAxiosError(error)) return false;
+
+        if (!error.response) return false;
+
+        const status = error.response.status;
+
+        if (status >= 400 && status < 500) return false;
+
+        return failureCount < 1;
+      },
+    },
+
+    mutations: {
+      retry: 0,
+    },
+  },
 });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </Provider>
   </StrictMode>,
 );

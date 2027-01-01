@@ -1,7 +1,8 @@
 import axios from "axios";
+import { baseApi } from "./baseUrl";
 
 const authApi = axios.create({
-  baseURL: "https://auth-api-lake.vercel.app",
+  baseURL: baseApi,
 });
 
 export type LoginResponse = {

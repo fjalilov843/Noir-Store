@@ -1,11 +1,12 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import type { ProductsType } from "../types/products";
 import { refreshRequest } from "./authApi";
+import { baseApi } from "./baseUrl";
 
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
 const productsApi = axios.create({
-  baseURL: "https://auth-api-lake.vercel.app",
+  baseURL: baseApi,
   timeout: 10000,
 });
 

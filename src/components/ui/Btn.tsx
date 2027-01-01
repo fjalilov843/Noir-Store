@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-type ButtonVariant = "secondary" | "lime" | "danger";
+type ButtonVariant = "secondary" | "lime" | "danger" | "dangerBg";
 
 type ButtonProps = {
   children: ReactNode;
@@ -20,6 +20,8 @@ const variants: Record<ButtonVariant, string> = {
     "bg-transparent text-white border border-border-light hover:border-lime hover:text-lime focus-visible:outline-lime",
   danger:
     "bg-transparent text-muted border border-border hover:border-danger hover:text-danger focus-visible:outline-danger",
+  dangerBg:
+    "bg-danger text-bg border border-transparent hover:bg-danger-light focus-visible:outline-danger",
 };
 
 const base =

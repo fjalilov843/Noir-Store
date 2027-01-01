@@ -1,32 +1,52 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode } from "react";
 
-type FieldType = {
+type FieldProps = {
+  htmlFor?: string;
   label: string;
   error?: string;
-  className?: string;
-} & InputHTMLAttributes<HTMLInputElement>;
+  children?: ReactNode;
+} & Omit<InputHTMLAttributes<HTMLInputElement>, "id">;
 
-const Field = ({ label, error, className, ...inputProps }: FieldType) => {
+const Field = ({
+  htmlFor,
+  label,
+  error,
+  children,
+  className,
+  ...inputProps
+}: FieldProps) => {
+  const inputClass = `bg-surface placeholder:text-muted-dark ease-smooth w-full min-w-0 border px-[clamp(12px,1.6vw,16px)] py-[clamp(10px,1.4vw,12px)] font-sans text-lg text-white transition-colors duration-200 focus:outline-none ${
+    error
+      ? "border-danger focus:border-danger"
+      : "border-border hover:border-border-hover focus:border-lime"
+  }`;
+
   return (
-    <label className={`flex w-full flex-col gap-2 ${className ?? ""}`}>
-      <span className="tracking-label text-muted text-sm font-semibold uppercase">
+    <div
+      className={`flex w-full min-w-0 flex-col gap-[clamp(6px,1.2vw,8px)] ${className ?? ""}`}
+    >
+      <label
+        htmlFor={htmlFor}
+        className="tracking-label text-muted text-sm font-semibold break-words uppercase"
+      >
         {label}
-      </span>
-      <input
-        {...inputProps}
-        aria-invalid={error ? "true" : "false"}
-        className={`bg-surface placeholder:text-muted-dark ease-smooth w-full border px-4 py-3 text-lg text-white transition-colors duration-200 focus:outline-none ${
-          error
-            ? "border-danger focus:border-danger"
-            : "border-border hover:border-border-hover focus:border-lime"
-        }`}
-      />
-      {error && (
-        <span className="text-danger text-sm" role="alert">
-          {error}
-        </span>
+      </label>
+
+      {children ?? (
+        <input
+          id={htmlFor}
+          {...inputProps}
+          aria-invalid={error ? "true" : "false"}
+          className={inputClass}
+        />
       )}
-    </label>
+
+      {error && (
+        <p role="alert" className="text-danger text-sm break-words">
+          {error}
+        </p>
+      )}
+    </div>
   );
 };
 

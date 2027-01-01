@@ -105,35 +105,51 @@
 
 /* Светлая тема — при .light */
 .light {
-  --color-bg: #f6f5fb;
+  --color-bg: #f7f7fa;
   --color-panel: #ffffff;
-  --color-panel-dark: #f1f0f8;
-  --color-panel-light: #faf9ff;
-  --color-surface: #f0eef8;
-  --color-surface-hover: #e7e4f5;
+  --color-panel-dark: #eeeef4;
+  --color-panel-light: #fcfcfe;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0eff7;
 
-  --color-white: #17152b;
-  --color-text: #17152b;
-  --color-text-light: #2a2740;
-  --color-muted: #6d6a85;
-  --color-muted-dark: #55526b;
-  --color-muted-light: #8a87a3;
+  --color-white: #16141f;
+  --color-text: #35323f;
+  --color-text-light: #24212e;
+  --color-muted: #5d596b;
+  --color-muted-dark: #6f6b7d;
+  --color-muted-light: #494556;
 
-  --color-lime: #6c4cf1;
-  --color-lime-hover: #7d5cff;
+  --color-lime: #5b3fe0;
+  --color-lime-hover: #4c31c9;
   --color-lime-dark: #ffffff;
 
-  --color-line: #e7e5f2;
-  --color-border: #dcd9ec;
-  --color-border-light: #cfcbe4;
-  --color-border-hover: #b8b2d6;
+  --color-line: #e4e3ec;
+  --color-border: #d6d4e1;
+  --color-border-light: #c9c6d7;
+  --color-border-hover: #a9a4c0;
 
-  --color-danger: #e5484d;
-  --color-danger-light: #f06a6e;
-  --color-success: #6c4cf1;
+  --color-danger: #cc272e;
+  --color-danger-light: #d93a40;
+  --color-success: #187a46;
 
-   --hero-overlay-1: transparent;
+  --hero-overlay-1: transparent;
   --hero-overlay-2: transparent;
   --hero-overlay-3: transparent;
   --hero-overlay-bottom: transparent;
+
+  --shadow-lime: 0 0 12px rgb(91 63 224 / 35%);
+}
+
+@theme {
+  --animate-preloader-bg: preloader-bg 4s ease infinite;
+
+  @keyframes preloader-bg {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
 }

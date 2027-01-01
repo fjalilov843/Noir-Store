@@ -48,8 +48,22 @@ export const useEditProduct = () => {
       id: number;
       product: Omit<ProductsType, "id">;
     }) => editProduct(id, product),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.products });
+
+    onSuccess: (updated, { id, product }) => {
+      queryClient.setQueryData<ProductsType[]>(queryKeys.products, (old) => {
+        if (!old) return old;
+        return old.map((p) =>
+          p.id === id
+            ? {
+                ...p,
+                ...product,
+                ...(updated && typeof updated === "object" ? updated : {}),
+              }
+            : p,
+        );
+      });
+
+      queryClient.invalidateQueries({ queryKey: queryKeys.product(id) });
     },
   });
 };
@@ -58,9 +72,13 @@ export const useDeleteProduct = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: deleteProduct,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.products });
+    mutationFn: ({ id }: { id: number }) => deleteProduct(id),
+    onSuccess: (_data, { id }) => {
+      queryClient.removeQueries({ queryKey: queryKeys.product(id) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.products,
+        exact: true,
+      });
     },
   });
 };

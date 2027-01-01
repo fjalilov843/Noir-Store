@@ -1,0 +1,84 @@
+{
+  "api": {
+    "title": "API status",
+    "loading": "Checking...",
+    "checking": "Checking connection",
+    "online": "ONLINE",
+    "offline": "OFFLINE",
+    "latency": "{{ms}} ms",
+    "connected": "Connected",
+    "unavailable": "API unavailable",
+    "retry": "Retry"
+  },
+  "info": {
+    "totalProducts": "Total products",
+    "totalProductsHint": "In this catalog",
+    "categories": "Categories",
+    "categoriesHint": "Active collections",
+    "apiTitle": "API status"
+  },
+  "form": {
+    "addEyebrow": "ADD ENTRY",
+    "editEyebrow": "EDIT ENTRY",
+    "addTitle": "Add an object.",
+    "editTitle": "Edit product",
+    "close": "Close",
+    "name": "Product name",
+    "category": "Category",
+    "price": "Price ($)",
+    "image": "Image URL",
+    "description": "Description",
+    "tag": "Tag",
+    "shipping": "Shipping",
+    "details": "Details",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Create product",
+    "saving": "Saving...",
+    "placeName": "e.g. Studio Headphones",
+    "placeImage": "https://...",
+    "placeDescription": "A few words about the object...",
+    "placeTag": "e.g. New",
+    "placeShipping": "e.g. Free delivery in 2-4 days",
+    "placeDetails": "Materials, dimensions, care..."
+  },
+  "errors": {
+    "nameMin": "Name must be at least 2 characters",
+    "nameMax": "Name must be at most 100 characters",
+    "priceRequired": "Enter a price",
+    "pricePositive": "Price must be greater than 0",
+    "priceMax": "Price is too large",
+    "descriptionMin": "Description must be at least 10 characters",
+    "descriptionMax": "Description must be at most 1000 characters",
+    "imageRequired": "Image URL is required",
+    "imageUrl": "Enter a valid image URL",
+    "tagMax": "Tag is too long",
+    "categoryRequired": "Choose a category",
+    "detailsMax": "Details are too long",
+    "shippingMax": "Shipping info is too long",
+
+    "badRequest": "Bad request",
+    "unauthorized": "Unauthorized",
+    "forbidden": "Forbidden",
+    "notFound": "Not found",
+    "methodNotAllowed": "Method not allowed",
+    "conflict": "Conflict",
+    "validation": "Validation error",
+    "rateLimit": "Too many requests. Try again later",
+    "server": "Server error. Try again later",
+    "network": "No connection",
+    "timeout": "Request timed out",
+    "canceled": "Request canceled",
+    "unknown": "Something went wrong"
+  },
+  "list": {
+    "product": "Product",
+    "category": "Category",
+    "price": "Price",
+    "actions": "Actions"
+  },
+  "delete": {
+    "title": "Remove this object?",
+    "eyebrow": "are you sure?"
+  }
+}

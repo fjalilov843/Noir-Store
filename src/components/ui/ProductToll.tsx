@@ -26,7 +26,7 @@ const infoSelect = [
 
 const ProductTool = () => {
   const { t } = useTranslation("products");
-  const { data: products} = useFilteredProducts();
+  const { data: products } = useFilteredProducts();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -48,7 +48,7 @@ const ProductTool = () => {
   };
 
   return (
-    <div className="noir-container border-line flex flex-col items-start justify-between gap-4 border-t border-b py-6 sm:flex-row sm:items-center">
+    <div className="border-line flex flex-col items-start justify-between gap-4 border-t border-b py-6 sm:flex-row sm:items-center">
       <p className="text-md text-muted flex items-center gap-2 font-semibold uppercase">
         <SlidersHorizontal size={16} strokeWidth={1.6} />
         {t("productTool.objectsCount", { count: products?.length ?? 0 })}

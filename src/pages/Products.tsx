@@ -1,11 +1,11 @@
 import ProductLabel from "../components/Products/ProductLabel";
 import ProductList from "../components/Products/ProductList";
-import ProductTool from "../components/Products/ProductToll";
+import ProductTool from "../components/ui/ProductToll";
 import Reveal from "../components/ui/Reveval";
 
 const Products = () => {
   return (
-    <div>
+    <div className="noir-container flex flex-col gap-[clamp(32px,5vw,56px)] py-[clamp(32px,5vw,56px)]">
       <Reveal direction="up" distance={20} duration={600}>
         <ProductLabel />
       </Reveal>

@@ -18,6 +18,8 @@ export type AppError = {
   status?: number;
   key: string;
   message: string;
+  code?: string;
+  raw?: unknown;
 };
 
 type ApiErrorBody = {
@@ -25,6 +27,39 @@ type ApiErrorBody = {
   message?: string;
   error?: string;
   msg?: string;
+  code?: string;
+};
+
+const DEFAULT_MESSAGE = "Something went wrong";
+
+const STATUS_MAP: Record<
+  number,
+  { kind: AppErrorKind; key: string; message: string }
+> = {
+  400: { kind: "validation", key: "errors.badRequest", message: "Bad request" },
+  401: {
+    kind: "unauthorized",
+    key: "errors.unauthorized",
+    message: "Unauthorized",
+  },
+  403: { kind: "forbidden", key: "errors.forbidden", message: "Forbidden" },
+  404: { kind: "notFound", key: "errors.notFound", message: "Not found" },
+  405: {
+    kind: "unknown",
+    key: "errors.methodNotAllowed",
+    message: "Method not allowed",
+  },
+  409: { kind: "conflict", key: "errors.conflict", message: "Conflict" },
+  422: {
+    kind: "validation",
+    key: "errors.validation",
+    message: "Validation error",
+  },
+  429: {
+    kind: "rateLimit",
+    key: "errors.rateLimit",
+    message: "Too many requests",
+  },
 };
 
 function getBody(error: unknown): ApiErrorBody | undefined {
@@ -36,11 +71,14 @@ function getBody(error: unknown): ApiErrorBody | undefined {
 
 function bodyText(body?: ApiErrorBody): string | undefined {
   if (!body) return undefined;
-  if (typeof body.message === "string" && body.message) return body.message;
-  if (typeof body.error === "string" && body.error) return body.error;
-  if (typeof body.msg === "string" && body.msg) return body.msg;
 
-  if (typeof body.detail === "string" && body.detail) return body.detail;
+  if (typeof body.message === "string" && body.message.trim())
+    return body.message.trim();
+  if (typeof body.error === "string" && body.error.trim())
+    return body.error.trim();
+  if (typeof body.msg === "string" && body.msg.trim()) return body.msg.trim();
+  if (typeof body.detail === "string" && body.detail.trim())
+    return body.detail.trim();
 
   if (Array.isArray(body.detail)) {
     const parts = body.detail
@@ -61,26 +99,23 @@ function bodyText(body?: ApiErrorBody): string | undefined {
 
 function bodyCode(body?: ApiErrorBody): string | undefined {
   if (!body) return undefined;
-  if (typeof body.detail === "string" && /^[A-Z0-9_]+$/.test(body.detail)) {
-    return body.detail;
+  const candidates = [body.code, body.detail, body.error];
+  for (const c of candidates) {
+    if (typeof c === "string" && /^[A-Z0-9_]+$/.test(c)) return c;
   }
   return undefined;
 }
 
-function mapStatus(status: number): { kind: AppErrorKind; key: string } {
-  if (status === 400) return { kind: "validation", key: "errors.badRequest" };
-  if (status === 401)
-    return { kind: "unauthorized", key: "errors.unauthorized" };
-  if (status === 403) return { kind: "forbidden", key: "errors.forbidden" };
-  if (status === 404) return { kind: "notFound", key: "errors.notFound" };
-  if (status === 405)
-    return { kind: "unknown", key: "errors.methodNotAllowed" };
-  if (status === 409) return { kind: "conflict", key: "errors.conflict" };
-  if (status === 422) return { kind: "validation", key: "errors.validation" };
-  if (status === 429) return { kind: "rateLimit", key: "errors.rateLimit" };
-  if (status >= 500 && status <= 599)
-    return { kind: "server", key: "errors.server" };
-  return { kind: "unknown", key: "errors.unknown" };
+function mapStatus(status: number): {
+  kind: AppErrorKind;
+  key: string;
+  message: string;
+} {
+  if (STATUS_MAP[status]) return STATUS_MAP[status];
+  if (status >= 500 && status <= 599) {
+    return { kind: "server", key: "errors.server", message: "Server error" };
+  }
+  return { kind: "unknown", key: "errors.unknown", message: "Unknown error" };
 }
 
 export function toAppError(error: unknown): AppError {
@@ -88,7 +123,11 @@ export function toAppError(error: unknown): AppError {
     return {
       kind: "unknown",
       key: "errors.unknown",
-      message: "Something went wrong",
+      message:
+        error instanceof Error && error.message
+          ? error.message
+          : DEFAULT_MESSAGE,
+      raw: error,
     };
   }
 
@@ -97,6 +136,7 @@ export function toAppError(error: unknown): AppError {
       kind: "canceled",
       key: "errors.canceled",
       message: "Request canceled",
+      raw: error,
     };
   }
 
@@ -106,9 +146,15 @@ export function toAppError(error: unknown): AppError {
         kind: "timeout",
         key: "errors.timeout",
         message: "Request timed out",
+        raw: error,
       };
     }
-    return { kind: "network", key: "errors.network", message: "No connection" };
+    return {
+      kind: "network",
+      key: "errors.network",
+      message: "No connection",
+      raw: error,
+    };
   }
 
   const status = error.response.status;
@@ -121,6 +167,7 @@ export function toAppError(error: unknown): AppError {
   const message =
     bodyText(body) ||
     (typeof error.message === "string" && error.message) ||
+    mapped.message ||
     "Request failed";
 
   return {
@@ -128,5 +175,7 @@ export function toAppError(error: unknown): AppError {
     status,
     key,
     message,
+    code,
+    raw: error,
   };
 }

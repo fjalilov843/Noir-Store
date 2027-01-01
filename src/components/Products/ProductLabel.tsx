@@ -5,7 +5,7 @@ const ProductLabel = () => {
   const { t } = useTranslation("products");
 
   return (
-    <div className="noir-container py-16 sm:py-20">
+    <div>
       <Eyebrow>{t("productLabel.eyebrow")}</Eyebrow>
       <br />
       <br />
